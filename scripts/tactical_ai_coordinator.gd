@@ -148,10 +148,14 @@ func _refresh_squad_roles(group_name: String) -> void:
 	if tree == null:
 		return
 	var focus := Vector3.ZERO
-	if is_instance_valid(GameManager.current_car):
-		focus = GameManager.current_car.global_position
-	elif is_instance_valid(GameManager.player_node):
-		focus = GameManager.player_node.global_position
+	var gm := tree.root.get_node_or_null("GameManager")
+	if gm != null:
+		var ccar: Variant = gm.get("current_car")
+		var pnode: Variant = gm.get("player_node")
+		if is_instance_valid(ccar):
+			focus = (ccar as Node3D).global_position
+		elif is_instance_valid(pnode):
+			focus = (pnode as Node3D).global_position
 
 	var units: Array[Dictionary] = []
 	for n in tree.get_nodes_in_group(group_name):

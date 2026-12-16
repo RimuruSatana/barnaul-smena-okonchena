@@ -358,6 +358,7 @@ var _splash_particles: GPUParticles3D = null
 var _splash_process_mat: ParticleProcessMaterial = null
 var _ground_height_cache: float = 0.0
 var _ground_ray_timer: float = 0.0
+var _world_sync_accum: float = 0.0
 
 # Гроза и молнии
 var _lightning_cooldown: float = 8.0
@@ -539,6 +540,10 @@ func _on_world_exiting() -> void:
 
 func _exit_tree() -> void:
 	_wait_cloud_worker()
+	if is_instance_valid(_rain_player) and _rain_player.playing:
+		_rain_player.stop()
+	if is_instance_valid(_thunder_player) and _thunder_player.playing:
+		_thunder_player.stop()
 
 
 func _wait_cloud_worker() -> void:
@@ -1226,7 +1231,12 @@ func _process(delta: float) -> void:
 	_update_lightning(delta)
 
 	# 4. Применение состояния к миру, небу, свету, облакам, дождю и аудио
-	_apply_state_to_world()
+	var high_freq := (_transition_elapsed < _transition_duration) or _lightning_flash > 0.0
+	_world_sync_accum += delta
+	if high_freq or _world_sync_accum >= 0.10:
+		_world_sync_accum = 0.0
+		_apply_state_to_world()
+		_push_global_shader_params()
 	_update_cloud_canopy(delta)
 	_update_rain_follow(delta)
 	_update_rain_audio(delta)

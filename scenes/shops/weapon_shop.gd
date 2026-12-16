@@ -22,6 +22,7 @@ func _ready() -> void:
 	_trigger.collision_mask = 2
 	_trigger.body_entered.connect(_on_body_entered)
 	_trigger.body_exited.connect(_on_body_exited)
+	set_process(false)
 
 
 func _exit_tree() -> void:
@@ -63,11 +64,14 @@ func _process(delta: float) -> void:
 		_set_prompt("[E] %s — Купить оружие и патроны" % shop_name, true)
 	else:
 		_set_prompt("", false)
+		if not _player_inside and not _talking_active:
+			set_process(false)
 
 
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
 		_player_inside = true
+		set_process(true)
 
 
 func _on_body_exited(body: Node) -> void:

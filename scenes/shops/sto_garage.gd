@@ -25,6 +25,7 @@ func _ready() -> void:
 	_trigger.collision_mask = 2 | 4
 	_trigger.body_entered.connect(_on_body_entered)
 	_trigger.body_exited.connect(_on_body_exited)
+	set_process(false)
 
 
 func _exit_tree() -> void:
@@ -74,6 +75,8 @@ func _process(delta: float) -> void:
 		_set_prompt("[E] %s — Тюнинг, ремонт и перекраска (500 ₽)" % garage_name, true)
 	else:
 		_set_prompt("", false)
+		if not _player_inside and not is_instance_valid(_car_inside) and not _talking_active:
+			set_process(false)
 
 
 func _can_interact() -> bool:
@@ -100,8 +103,10 @@ func _resolve_target_car() -> Node3D:
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
 		_player_inside = true
+		set_process(true)
 	elif body.is_in_group("vehicles"):
 		_car_inside = body as Node3D
+		set_process(true)
 
 
 func _on_body_exited(body: Node) -> void:

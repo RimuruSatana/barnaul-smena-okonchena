@@ -26,6 +26,7 @@ func _ready() -> void:
 	_trigger.collision_mask = 2
 	_trigger.body_entered.connect(_on_body_entered)
 	_trigger.body_exited.connect(_on_body_exited)
+	set_process(false)
 
 
 func _exit_tree() -> void:
@@ -66,6 +67,8 @@ func _process(delta: float) -> void:
 		_set_prompt("[E] %s: %s" % [shop_name, item_label], true)
 	else:
 		_set_prompt("", false)
+		if not _player_inside and _cooldown <= 0.0 and _talk_timer <= 0.0:
+			set_process(false)
 
 
 func _buy_food() -> void:
@@ -107,6 +110,7 @@ func _buy_food() -> void:
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
 		_player_inside = true
+		set_process(true)
 
 
 func _on_body_exited(body: Node) -> void:

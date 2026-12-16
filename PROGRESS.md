@@ -98,13 +98,35 @@
 Проверка Этапа 4:
 - Прямые проверки после финальной правки: `validate_map_2_0.gd` (`EXIT_MAP=0`, `0 CRITICAL ERRORS, 0 WARNINGS`, без утечек ObjectDB/Resource после отписки сигнала в `traffic_car.gd`), `verify_gta6_systems.gd` (PASS, `0 error(s)`, 0 leaks), `verify_gta_upgrade.gd` (PASS, `errors=0`, 0 leaks), `verify_stage1_foundation.gd` (`EXIT_S1=0`, errors=0), `verify_bugfixes_6.gd` (`EXIT_BF6=0`, errors=0), `verify_chapter4_and_fixes.gd` (`script_err=0` после правки безопасной проверки `_active_heli` в `police_detection_service.gd`, две прежние плавающие проверки напарника из baseline сохранились), `verify_cutscenes.gd` / `verify_chapter1_and_safehouse.gd` / `verify_chapter2.gd` / `verify_chapter3_and_fixes.gd` - PASS (`script_err=0`). В `verify_weapons.gd` сохранилась только исходная ошибка из baseline (`npc_enemy.gd:159`), при этом `WEAPONS SUMMARY: errors=0`; в `verify_vehicle_damage.gd` - только те же 6 исходных провалов (`bumper detached=false`) при прохождении всех проверок колёс/подвески/петель/урона/трафика.
 
-## Этап 5. Производительность мира, рендер и утечки (`barnaul_world.gd` + `_process` + ObjectDB) - В РАБОТЕ
-План:
-1. Вынести из `scenes/world/barnaul_world.gd` (1866 строк) подсистемы в `scripts/world/` (каждый файл <= 450 строк):
-   - `world_render_optimizer.gd` - материалы, освещение мира, LOD/ограничения качества графики, окклюдеры, батчинг геометрии и коллизии GLB
-   - `world_traffic_spawner.gd` - `TrafficLightController`, очередь трафика и пешеходов
-   - `world_interactables.gd` - магазины/СТО/ограбления/ларьки, вертолетные площадки ОВД, Колледж сыроделия с пасхалкой и доставка авто
-   - `world_navigation_builder.gd` - 3x3 тайловая запечка `NavigationRegion3D` без фризов
-   - `world_flow_controller.gd` - пролет/входная камера `activate_from_menu_flyover`, `_play_gta_entry_swoop`, `exit_to_main_menu_smooth`, возрождение игрока и спасатель на воде
-2. Аудит `_process`/`_physics_process`: отключить idle-циклы неактивных триггеров (`_CheeseEasterEggArea`, магазины, неактивные системы), проредить фоновые вычисления где безопасно.
-3. Устранить базовые утечки ObjectDB/Resource на выходе (`MusicManager`, `VoiceManager`, `GameManager`, сигналы, `AudioStreamPlayer`, `Tween`) и исправить ошибку `npc_enemy.gd:159` (`TacticalAICoordinator.get_or_create`) в `verify_weapons.gd`.
+## Этап 5. Производительность мира, рендер и утечки (`barnaul_world.gd` + `_process` + ObjectDB) - ГОТОВО
+Выполнены декомпозиция мира, оптимизация фоновых циклов и чистка утечек/багов (все файлы этапа <= 375 строк):
+- [scenes/world/barnaul_world.gd](scenes/world/barnaul_world.gd) сокращен с 1866 до 375 строк с сохранением всех API и коллбэков генераторов карты; модули в `scripts/world/`:
+  * [scripts/world/world_render_optimizer.gd](scripts/world/world_render_optimizer.gd) (275 строк) - материалы мира, `WorldEnvironment`/`SunLight`, окклюдеры и тиры графики `LOW`/`MEDIUM`/`HIGH`/`ULTRA`
+  * [scripts/world/world_geometry_builder.gd](scripts/world/world_geometry_builder.gd) (204 строки) - батчинг `WorldGeometry` в `MultiMesh`, установка GLB-зданий и автоколлизии
+  * [scripts/world/world_navigation_builder.gd](scripts/world/world_navigation_builder.gd) (118 строк) - 3x3 тайловая асинхронная запечка `NavigationRegion3D`
+  * [scripts/world/world_traffic_spawner.gd](scripts/world/world_traffic_spawner.gd) (212 строк) - `TrafficLightController` и покадровый спавн трафика/пешеходов (автоматически выключает `barnaul_world._process` после опустошения очередей)
+  * [scripts/world/world_interactables.gd](scripts/world/world_interactables.gd) (285 строк) - магазины/СТО/ограбления/ларьки, вертолетные площадки, Колледж сыроделия (`_CheeseEasterEggArea` включается только при входе игрока) и подача авто
+  * [scripts/world/world_flow_controller.gd](scripts/world/world_flow_controller.gd) (297 строк) - пролет/входная камера `activate_from_menu_flyover`/`exit_to_main_menu_smooth`, спавн и возрождение игрока, спасатель на воде
+- Оптимизация `_process` в магазинах и погоде:
+  * В [robbery_zone.gd](scenes/shops/robbery_zone.gd), [sto_garage.gd](scenes/shops/sto_garage.gd), [weapon_shop.gd](scenes/shops/weapon_shop.gd), [food_kiosk.gd](scenes/shops/food_kiosk.gd) выключен `_process` в простое (`set_process(false)` когда игрок/машина вне зоны и таймеры обнулены).
+  * В [WeatherManager.gd](autoload/WeatherManager.gd) прорежен спокойный цикл обновления шейдеров/света мира до 10 Гц (`0.10 с`, без пропуска при переходах и молниях), и добавлена корректная остановка плееров в `_exit_tree()`.
+- Исправлены ошибки этапа:
+  * В [scripts/tactical_ai_coordinator.gd](scripts/tactical_ai_coordinator.gd) прямое обращение к автозагрузке `GameManager` заменено на `tree.root.get_node_or_null("GameManager")` (убрало 62 скриптовые ошибки компиляции/вызова в `verify_weapons.gd` - теперь 0 ошибок).
+  * В [scripts/police/police_detection_service.gd](scripts/police/police_detection_service.gd) защищено чтение `_sp._active_heli` от освобожденных ссылок (`script_err=0` в `verify_chapter4_and_fixes.gd`).
+
+Проверка Этапа 5:
+- `tools/run_smoke_suite.ps1 -Quick` (до выделения `world_geometry_builder.gd`): все 9 тестов (`validate_map_2_0.gd`, `verify_gta6_systems.gd`, `verify_gta_upgrade.gd`, `verify_cutscenes.gd`, `verify_weapons.gd`, `verify_chapter1_and_safehouse.gd`, `verify_chapter2.gd`, `verify_chapter3_and_fixes.gd`, `verify_chapter4_and_fixes.gd`) - **PASS (exit=0, ScriptErr=0 на всех 9 тестах)**. `verify_weapons.gd`, `verify_chapter1`, `verify_chapter2`, `verify_chapter4` - `0 obj_leak / 0 res_leak / 0 errors`.
+- `verify_stage1_foundation.gd` (`EXIT_S1=0`, errors=0) и `verify_bugfixes_6.gd` (`EXIT_BF6=0`, errors=0).
+- После финального разделения `world_geometry_builder.gd`: `validate_map_2_0.gd` -> `EXIT_MAP=0`, `0 CRITICAL ERRORS, 0 WARNINGS`, 0 утечек.
+
+## Этап 6. Унификация Сюжета и Кат-сцен (`MissionManager.gd`, `CutsceneManager.gd`) - В РАБОТЕ
+План (все скрипты <= 450 строк):
+1. `autoload/MissionManager.gd` (2120 строк) -> тонкий `MissionManager` (~300 строк) + модули в `scripts/missions/`:
+   - `mission_catalog.gd` - каталог 40 миссий, маршруты и координаты
+   - `mission_beacon_service.gd` - 3D GPS-маяк миссии, розовый сюжетный маяк и отслеживание подхода к маяку
+   - очистить дублированный легаси-код миссий 1-8 и старой кампании из `MissionManager.gd`, оставив единую работу через `chapter1_missions.gd`..`chapter4_missions.gd` и `start_story_mission_40(33..40)`.
+2. `autoload/CutsceneManager.gd` (2275 строк) -> тонкий `CutsceneManager` (~400 строк) + модули в `scripts/cutscenes/`:
+   - `cutscene_chapter_title_ui.gd` - розовый неоновый титр главы GTA 6 (`show_chapter_title`)
+   - `cutscene_camera_controller.gd` - swoop-перелеты, sub_shots, дыхание камеры и `resolve_safe_camera_pos`
+   - `cutscene_actor_director.gd` - подход актеров, спавн NPC/пропсов, изоляция зоны, жесты и живой взгляд
+   - `finale_bridge_cutscene.gd` - постановочный финал `cs_8b` на Новом мосту (перенести ~370 строк из `CutsceneManager.gd`)

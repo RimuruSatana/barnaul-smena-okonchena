@@ -37,6 +37,7 @@ func _ready() -> void:
 		col.shape = cyl
 	_trigger.body_entered.connect(_on_body_entered)
 	_trigger.body_exited.connect(_on_body_exited)
+	set_process(false)
 
 
 func _exit_tree() -> void:
@@ -66,6 +67,8 @@ func _process(delta: float) -> void:
 	if not _player_inside:
 		if _is_robbing:
 			_cancel_robbery()
+		if _cooldown_left <= 0.0 and _hands_up_timer <= 0.0:
+			set_process(false)
 		return
 
 	if GameManager.in_cutscene or GameManager.ui_modal_open or GameManager.current_car != null or GameManager.hp <= 0.0 or GameManager.mission_combat_blocks_robbery:
@@ -146,6 +149,7 @@ func _complete_robbery() -> void:
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
 		_player_inside = true
+		set_process(true)
 
 
 func _on_body_exited(body: Node) -> void:
