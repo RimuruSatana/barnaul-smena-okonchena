@@ -34,5 +34,22 @@
 - `validate_map_2_0.gd`: `AudioStreamMP3` + `AudioStreamPlaybackMP3` для `Justice - Prologue.mp3` (остается активным в `AudioServer`/`MusicManager` при выходе).
 - `verify_chapter4_and_fixes.gd`: `heartbeat_loop.ogg` (`AudioStreamOggVorbis` / `OggPacketSequence`) и `Penthouse (I)/(II).mp3` (`AudioStreamMP3`), висящие аудиопотоки/шины `Music` и `SFX` на выходе.
 
+## Этап 1. Расслоение ядра (`EventBus` + декомпозиция `GameManager.gd`) - ГОТОВО
+Создано и подключено:
+- [autoload/EventBus.gd](autoload/EventBus.gd) (48 строк) - центральная шина всех 36 игровых сигналов, добавлена в [project.godot](project.godot) перед `GameManager`
+- [scripts/core/event_bus_bridge.gd](scripts/core/event_bus_bridge.gd) (139 строк) - двусторонний мост совместимости `EventBus` <-> legacy-сигналы `GameManager`
+- [scripts/core/player_stats_service.gd](scripts/core/player_stats_service.gd) (329 строк) - ХП, регенерация, стамина, деньги, профили Олега/Али, оружие и тюнинг
+- [scripts/core/wanted_traits_tracker.gd](scripts/core/wanted_traits_tracker.gd) (184 строки) - приметы подозреваемого и шкала опознания GTA 6
+- [scripts/core/wanted_service.gd](scripts/core/wanted_service.gd) (425 строк) - 3-фазный розыск, `Mission Wanted Lock`, задержание
+- [scripts/core/save_service.gd](scripts/core/save_service.gd) (233 строки) - сохранения `user://savegame.json` и настройки `user://settings.cfg`
+- [scripts/core/audio_and_time_service.gd](scripts/core/audio_and_time_service.gd) (136 строк) - аудио-шины, приглушение звука меню, `Engine.time_scale` / kill slow-mo
+- [scripts/core/home_car_service.gd](scripts/core/home_car_service.gd) (183 строки) - доставка и эвакуация личной ВАЗ-2109
+- [scripts/core/ui_session_service.gd](scripts/core/ui_session_service.gd) (100 строк) - подсказки `[E]`, цели миссии, модалки и метки на карте
+- [autoload/GameManager.gd](autoload/GameManager.gd) сокращен с 1536 до 373 строк (совместимый фасад без бизнес-логики)
+
+Проверка Этапа 1:
+- `tools/run_smoke_suite.ps1 -Quick` (после финальной правки): `validate_map_2_0.gd`, `verify_gta6_systems.gd`, `verify_gta_upgrade.gd`, `verify_cutscenes.gd`, `verify_chapter1_and_safehouse.gd`, `verify_chapter2.gd`, `verify_chapter3_and_fixes.gd`, `verify_chapter4_and_fixes.gd` - PASS (exit=0). В `verify_weapons.gd` сохранилась только исходная ошибка из baseline (`npc_enemy.gd:159`, `TacticalAICoordinator.get_or_create`), все проверки оружия пройдены.
+- `verify_stage1_foundation.gd` и `verify_bugfixes_6.gd` - PASS (exit=0, errors=0).
+
 ## Следующий шаг
-- Этап 1: ввести `autoload/EventBus.gd` и расслоить `autoload/GameManager.gd` на фасад + сервисы в `scripts/core/`.
+- Этап 2: разделение UI (`scenes/ui/hud.gd` 3819 строк, `scenes/ui/big_map.gd` 1864 строки, `scenes/menu/main_menu.gd` 1514 строк).
