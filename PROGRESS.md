@@ -61,5 +61,30 @@
 - `tools/run_smoke_suite.ps1 -Quick`: `validate_map_2_0.gd` (PASS, exit=0, script_err=0), `verify_gta6_systems.gd` (PASS, exit=0, 0 errors, HUD/BigMap/MainMenu OK, на выходе 2 ObjectDB + 1 resource leak), `verify_gta_upgrade.gd` (PASS, exit=0, 0 leaks), `verify_cutscenes.gd` (PASS, exit=0, 0 leaks), `verify_chapter1_and_safehouse.gd` (PASS, exit=0, 0 leaks), `verify_chapter2.gd` (PASS, exit=0, 0 leaks), `verify_chapter3_and_fixes.gd` (PASS, exit=0, 0 leaks). В `verify_weapons.gd` сохраняется только исходная ошибка из baseline (`npc_enemy.gd:159`, `TacticalAICoordinator.get_or_create`), остальные проверки оружия пройдены (`WEAPONS SUMMARY: errors=0`). В прогоне smoke-набора `verify_chapter4_and_fixes.gd` словил плавающую проверку AI/дистанции (2 ошибки: `dist=22.43` и выбор цели), но при повторном прямом запуске прошел (`EXIT_CH4=0`, `ALL CHAPTER IV + BUGFIXES TESTS PASSED`).
 - Прямые прогоны: `verify_stage1_foundation.gd` (PASS, `EXIT_S1=0`, errors=0), `verify_bugfixes_6.gd` (PASS, `EXIT_BF6=0`, errors=0), `verify_chapter4_and_fixes.gd` (PASS, `EXIT_CH4=0`), `verify_gta6_systems.gd` (PASS, `EXIT_GTA6=0`, `SUMMARY: 0 error(s)`).
 
-## Следующий шаг
-- Этап 3: декомпозиция игрока (`scenes/player/player.gd`).
+## Этап 3. Декомпозиция игрока (`scenes/entities/player.gd`) - ГОТОВО
+[scenes/entities/player.gd](scenes/entities/player.gd) сокращен с 2274 до 389 строк, все подмодули вынесены в `scripts/player/` (каждый <= 444 строк) с сохранением всех внешних методов и свойств (`_yaw`, `_pitch`, `_shoot_anim_timer`, `sprint_cam_intensity`, `is_in_car`, `is_drive_by_passenger`, `current_car`, `current_hero_id`, `cutscene_actor_driven`):
+- [scripts/player/player_rig_builder.gd](scripts/player/player_rig_builder.gd) (324 строки) - персонажи Олега/Али, fallback-модель, навешивание 3D-оружия и анимации
+- [scripts/player/player_camera_rig.gd](scripts/player/player_camera_rig.gd) (270 строк) - плечевая камера GTA 6, пружины инерции и отдачи, head-bob, обход стен, камера Drive-By
+- [scripts/player/player_locomotion.gd](scripts/player/player_locomotion.gd) (444 строки) - движение, спринт, инерция разворота/остановки, звуки шагов, анимации
+- [scripts/player/player_cover_and_surface.gd](scripts/player/player_cover_and_surface.gd) (106 строк) - укрытия на [C] и определение типа поверхности
+- [scripts/player/player_combat.gd](scripts/player/player_combat.gd) (399 строк) - стрельба, ближний бой 1-3 комбо, перезарядка, слоты и live-crosshair
+- [scripts/player/player_vehicle_seat.gd](scripts/player/player_vehicle_seat.gd) (434 строки) - посадка/выход/угон авто, режим водителя и пассажира Drive-By
+- Дополнительно исправлен баг `Trying to cast a freed object` в [scripts/core/wanted_service.gd](scripts/core/wanted_service.gd) (432 строки): добавлена проверка `is_instance_valid` до приведения типов (`_get_node3d`), что убрало 12 скриптовых ошибок при перезапусках сцен в главах 2 и 3.
+
+Проверка Этапа 3 (после финальной правки):
+- Прямые прогоны: `verify_stage1_foundation.gd` (`EXIT_S1=0`, errors=0), `verify_bugfixes_6.gd` (`EXIT_BF6=0`, errors=0), `verify_cutscenes.gd` (`EXIT_CS=0`, errors=0).
+- `tools/run_smoke_suite.ps1 -Quick`: `validate_map_2_0.gd`, `verify_gta6_systems.gd`, `verify_gta_upgrade.gd`, `verify_cutscenes.gd`, `verify_chapter1_and_safehouse.gd`, `verify_chapter2.gd`, `verify_chapter3_and_fixes.gd` - PASS (exit=0, script_err=0). В `verify_weapons.gd` сохранилась только исходная ошибка из baseline (`npc_enemy.gd:159`), при этом `WEAPONS SUMMARY: errors=0`. В `verify_chapter4_and_fixes.gd` сохранилась только исходная нестабильная проверка напарника из baseline (`dist=30.32` / `394.24` и выбор цели врагом).
+
+## Этап 4. Транспорт, Трафик и Полиция (`car_base.gd`, `traffic_car.gd`, `police_spawner.gd`) - В РАБОТЕ
+Ограничения этапа:
+- Все новые модули в `scripts/vehicles/` / `scripts/police/` и обновленные `car_base.gd`, `traffic_car.gd`, `police_spawner.gd` не длиннее 300-450 строк
+- Убрать дублирование сборки визуала/колёс/света/водителя между `car_base.gd` и `traffic_car.gd` через общий `scripts/vehicles/vehicle_visual_kit.gd`
+- Сохранить совместимость внешних вызовов и хуков (`_cam_yaw`, `get_driver_seat_transform`, `get_passenger_seat_transform`, `open_driver_door`, `set_player_driving`, `apply_tuning`, `teleport_to`, `set_siren`, `convert_to_drivable_car`, `get_nearby_police_positions`, `get_active_roadblocks`)
+
+Модули этапа:
+- [ ] `scripts/vehicles/vehicle_visual_kit.gd` - единый загрузчик авто, покраски, колёс, света, стёкол, сидящего водителя/экипажа
+- [ ] `scripts/vehicles/vehicle_audio_rig.gd` - 4-слойный синтез мотора, сигнал, сирена ДПС (с оптимизацией по дистанции)
+- [ ] `scripts/vehicles/vehicle_autopilot.gd` - Pure Pursuit по `RoadGraph`, Drive-By маршрут напарника
+- [ ] `scripts/vehicles/vehicle_physics_controller.gd` - подвеска, anti-roll, сцепление, переворот и следы колёс
+- [ ] `scenes/entities/car_base.gd` и `scenes/entities/traffic_car.gd` - тонкие координаторы (<= 450 строк)
+- [ ] `scripts/police_spawner.gd` разделить на `scripts/police/police_dispatch_service.gd`, `scripts/police/police_detection_service.gd` и легкий координатор (<= 450 строк)

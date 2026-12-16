@@ -63,8 +63,15 @@ func tick(delta: float, in_cutscene: bool, ui_modal_open: bool) -> void:
 		update_police_detection(false, 0.0, Vector3.ZERO, delta)
 
 
+func _get_node3d(prop: String) -> Node3D:
+	if _gm == null:
+		return null
+	var v: Variant = _gm.get(prop)
+	return (v as Node3D) if is_instance_valid(v) else null
+
+
 func _tick_active_wanted(delta: float) -> void:
-	var car := _gm.get("current_car") as Node3D if _gm != null else null
+	var car := _get_node3d("current_car")
 	var wid := _stats.current_weapon_id if _stats != null else "fists"
 	traits_tracker.refresh_live_matching(car, wid, wanted_level, wanted_phase == WantedPhase.ACTIVE_PURSUIT)
 	_phase_emit_accum += delta
@@ -106,7 +113,7 @@ func _tick_active_wanted(delta: float) -> void:
 			EventBus.game_notification.emit("Полиция оцепила район — патрули ищут вас по приметам!")
 	elif wanted_phase == WantedPhase.LOCKDOWN_PATROL:
 		var rate := 1.0
-		var ref_node: Node3D = car if is_instance_valid(car) else (_gm.get("player_node") as Node3D if _gm != null else null)
+		var ref_node: Node3D = car if is_instance_valid(car) else _get_node3d("player_node")
 		if is_instance_valid(ref_node) and lockdown_zone_active:
 			var hdist := Vector2(ref_node.global_position.x - lockdown_zone_center.x, ref_node.global_position.z - lockdown_zone_center.z).length()
 			if hdist > lockdown_zone_radius:
@@ -229,7 +236,7 @@ func raise_wanted(min_level: int, crime_pos: Vector3 = Vector3.ZERO, reason: Str
 	wanted_heat = maxf(wanted_heat, WANTED_HEAT_THRESHOLDS[wanted_level])
 	wanted_decay_timer = ACTIVE_SEARCH_DURATION
 	wanted_blinking = false
-	var pnode := _gm.get("player_node") as Node3D if _gm != null else null
+	var pnode := _get_node3d("player_node")
 	if crime_pos != Vector3.ZERO:
 		last_known_crime_pos = crime_pos
 	elif is_instance_valid(pnode):
@@ -332,7 +339,7 @@ func _compute_lockdown_radius() -> float:
 
 
 func capture_suspect_traits() -> void:
-	var car := _gm.get("current_car") as Node3D if _gm != null else null
+	var car := _get_node3d("current_car")
 	var wid := _stats.current_weapon_id if _stats != null else "fists"
 	traits_tracker.capture_suspect_traits(car, wid)
 
@@ -347,7 +354,7 @@ func clear_vehicle_trait() -> void:
 
 
 func get_stealth_detection_profile() -> Dictionary:
-	var car := _gm.get("current_car") as Node3D if _gm != null else null
+	var car := _get_node3d("current_car")
 	return traits_tracker.get_stealth_detection_profile(car)
 
 
@@ -360,8 +367,8 @@ func update_police_detection(spotting: bool, fill_rate: float, source_pos: Vecto
 		return
 	if traits_tracker.step_detection(_gm, spotting, fill_rate, source_pos, delta):
 		police_seeing_player = true
-		var car := _gm.get("current_car") as Node3D if _gm != null else null
-		var pnode := _gm.get("player_node") as Node3D if _gm != null else null
+		var car := _get_node3d("current_car")
+		var pnode := _get_node3d("player_node")
 		var ref_node: Node3D = car if is_instance_valid(car) else pnode
 		if is_instance_valid(ref_node):
 			last_known_crime_pos = ref_node.global_position
@@ -411,9 +418,9 @@ func arrest_player(fine_amount: int = 500) -> void:
 	clear_wanted()
 	_stats.set_hp(maxf(_stats.hp, 65.0))
 	_stats.set_stamina(_stats.max_stamina)
-	var pnode := _gm.get("player_node") as Node3D if _gm != null else null
-	var car := _gm.get("current_car") as Node3D if _gm != null else null
-	var wnode := _gm.get("world_node") as Node3D if _gm != null else null
+	var pnode := _get_node3d("player_node")
+	var car := _get_node3d("current_car")
+	var wnode := _get_node3d("world_node")
 	if is_instance_valid(pnode) and is_instance_valid(car) and pnode.has_method("force_exit_car"):
 		pnode.call("force_exit_car")
 	_play_wanted_sfx("handcuff", -2.0)
