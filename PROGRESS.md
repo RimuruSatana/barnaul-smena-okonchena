@@ -51,5 +51,15 @@
 - `tools/run_smoke_suite.ps1 -Quick` (после финальной правки): `validate_map_2_0.gd`, `verify_gta6_systems.gd`, `verify_gta_upgrade.gd`, `verify_cutscenes.gd`, `verify_chapter1_and_safehouse.gd`, `verify_chapter2.gd`, `verify_chapter3_and_fixes.gd`, `verify_chapter4_and_fixes.gd` - PASS (exit=0). В `verify_weapons.gd` сохранилась только исходная ошибка из baseline (`npc_enemy.gd:159`, `TacticalAICoordinator.get_or_create`), все проверки оружия пройдены.
 - `verify_stage1_foundation.gd` и `verify_bugfixes_6.gd` - PASS (exit=0, errors=0).
 
+## Этап 2. Декомпозиция UI (`hud.gd`, `big_map.gd`, `main_menu.gd`) - ГОТОВО
+Разделены монолиты интерфейса с сохранением 100% API, привязок сцен и визуала (каждый скрипт <= 421 строки):
+- [scenes/ui/hud.gd](scenes/ui/hud.gd) сокращен с 3819 до 421 строки; модули в `scenes/ui/widgets/` (`hud_style_helper.gd` 145, `minimap_canvas.gd` 330, `waypoint_overlay.gd` 107, `combat_feedback_overlay.gd` 269, `minimap_widget.gd` 413, `wanted_hud_widget.gd` 252, `combat_hud_widget.gd` 243, `vehicle_hud_widget.gd` 87, `notification_widget.gd` 324, `cutscene_overlay_widget.gd` 367) и `scenes/ui/modals/` (`sto_modal.gd` 246, `weapon_shop_modal.gd` 132, `pause_modal.gd` 257).
+- [scenes/ui/big_map.gd](scenes/ui/big_map.gd) сокращен с 1864 до 394 строк; модули в `scenes/ui/big_map/` (`big_map_style.gd` 112, `big_map_camera.gd` 193, `big_map_markers.gd` 356, `big_map_car_tab.gd` 271, `big_map_settings_tab.gd` 407, `big_map_audio.gd` 77).
+- [scenes/menu/main_menu.gd](scenes/menu/main_menu.gd) сокращен с 1514 до 389 строк; модули в `scenes/menu/` (`menu_style.gd` 39, `menu_flyover_controller.gd` 307, `menu_game_tab.gd` 233, `menu_settings_tab.gd` 394, `menu_controls_tab.gd` 92).
+
+Проверка Этапа 2 (после финальной правки):
+- `tools/run_smoke_suite.ps1 -Quick`: `validate_map_2_0.gd` (PASS, exit=0, script_err=0), `verify_gta6_systems.gd` (PASS, exit=0, 0 errors, HUD/BigMap/MainMenu OK, на выходе 2 ObjectDB + 1 resource leak), `verify_gta_upgrade.gd` (PASS, exit=0, 0 leaks), `verify_cutscenes.gd` (PASS, exit=0, 0 leaks), `verify_chapter1_and_safehouse.gd` (PASS, exit=0, 0 leaks), `verify_chapter2.gd` (PASS, exit=0, 0 leaks), `verify_chapter3_and_fixes.gd` (PASS, exit=0, 0 leaks). В `verify_weapons.gd` сохраняется только исходная ошибка из baseline (`npc_enemy.gd:159`, `TacticalAICoordinator.get_or_create`), остальные проверки оружия пройдены (`WEAPONS SUMMARY: errors=0`). В прогоне smoke-набора `verify_chapter4_and_fixes.gd` словил плавающую проверку AI/дистанции (2 ошибки: `dist=22.43` и выбор цели), но при повторном прямом запуске прошел (`EXIT_CH4=0`, `ALL CHAPTER IV + BUGFIXES TESTS PASSED`).
+- Прямые прогоны: `verify_stage1_foundation.gd` (PASS, `EXIT_S1=0`, errors=0), `verify_bugfixes_6.gd` (PASS, `EXIT_BF6=0`, errors=0), `verify_chapter4_and_fixes.gd` (PASS, `EXIT_CH4=0`), `verify_gta6_systems.gd` (PASS, `EXIT_GTA6=0`, `SUMMARY: 0 error(s)`).
+
 ## Следующий шаг
-- Этап 2: разделение UI (`scenes/ui/hud.gd` 3819 строк, `scenes/ui/big_map.gd` 1864 строки, `scenes/menu/main_menu.gd` 1514 строк).
+- Этап 3: декомпозиция игрока (`scenes/player/player.gd`).
