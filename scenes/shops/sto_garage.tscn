@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scenes/shops/sto_garage.gd" id="1_sto"]
+[ext_resource type="PackedScene" path="res://scenes/entities/npc_quest.tscn" id="2_npc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bay"]
+size = Vector3(6.5, 3.2, 8.0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bay"]
+shading_mode = 0
+transparency = 1
+albedo_color = Color(0.95, 0.72, 0.14, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bay"]
+size = Vector3(5.6, 0.06, 7.2)
+
+[node name="StoGarage" type="Node3D"]
+script = ExtResource("1_sto")
+
+[node name="TriggerArea" type="Area3D" parent="."]
+collision_layer = 16
+collision_mask = 6
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_bay")
+
+[node name="BayMarker" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+material_override = SubResource("StandardMaterial3D_bay")
+mesh = SubResource("BoxMesh_bay")
+
+[node name="InteriorLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 2.6
+omni_range = 15.0
+
+[node name="Mechanic" parent="." instance=ExtResource("2_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0.1, -6.2)
+npc_id = "kolya"
+display_name = "Дядя Коля"

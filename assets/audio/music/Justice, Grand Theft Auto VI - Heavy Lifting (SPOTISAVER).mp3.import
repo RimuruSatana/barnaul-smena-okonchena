@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://chotp02uj874g"
+path="res://.godot/imported/Justice, Grand Theft Auto VI - Heavy Lifting (SPOTISAVER).mp3-7c73066a24c438672b84b7ee3325f451.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Justice, Grand Theft Auto VI - Heavy Lifting (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Justice, Grand Theft Auto VI - Heavy Lifting (SPOTISAVER).mp3-7c73066a24c438672b84b7ee3325f451.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

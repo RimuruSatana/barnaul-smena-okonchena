@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dci36ir0qkhkh"
+path="res://.godot/imported/Justice, Grand Theft Auto VI - Eyes Down Hands Up (II) (SPOTISAVER).mp3-4338d85ce6ed8cb4a6c144789e9d1901.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Justice, Grand Theft Auto VI - Eyes Down Hands Up (II) (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Justice, Grand Theft Auto VI - Eyes Down Hands Up (II) (SPOTISAVER).mp3-4338d85ce6ed8cb4a6c144789e9d1901.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

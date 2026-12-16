@@ -1,0 +1,21 @@
+# Godot 4 cache & local editor files
+.godot/
+*.translation
+
+# Rust build artifacts (keep addons/barnaul_native/bin/*.dll tracked)
+rust/*/target/
+
+# Exported game builds & download caches
+build/
+.sfx_download_cache/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS & temp files
+Thumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*.log

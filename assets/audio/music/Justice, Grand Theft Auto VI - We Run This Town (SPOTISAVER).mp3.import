@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://58c7skghr3e0"
+path="res://.godot/imported/Justice, Grand Theft Auto VI - We Run This Town (SPOTISAVER).mp3-09eabde731b3787f1d84d7de3aa7837e.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Justice, Grand Theft Auto VI - We Run This Town (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Justice, Grand Theft Auto VI - We Run This Town (SPOTISAVER).mp3-09eabde731b3787f1d84d7de3aa7837e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

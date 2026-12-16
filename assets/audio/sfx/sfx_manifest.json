@@ -1,0 +1,1397 @@
+[
+  {
+    "file": "pm_shot.wav",
+    "category": "weapons",
+    "source": "Pole Position - The Indoor Gun Acoustics 2 Library\\Glock 17 9mm - FIRING - Small Living Room - Single Shots - 5m In Front - MS - RSM191.wav",
+    "channels": 1,
+    "duration": 0.564,
+    "rms_db": -14.0,
+    "note": "9mm ПМ выстрел 1"
+  },
+  {
+    "file": "pm_shot_2.wav",
+    "category": "weapons",
+    "source": "Pole Position - The Indoor Gun Acoustics 2 Library\\Glock 17 9mm - FIRING - Small Living Room - Single Shots - 5m In Front - MS - RSM191.wav",
+    "channels": 1,
+    "duration": 0.564,
+    "rms_db": -14.0,
+    "note": "9mm ПМ выстрел 2"
+  },
+  {
+    "file": "pm_shot_3.wav",
+    "category": "weapons",
+    "source": "Pole Position - The Indoor Gun Acoustics 2 Library\\Glock 17 9mm - FIRING - Small Living Room - Single Shots - 5m In Front - MS - RSM191.wav",
+    "channels": 1,
+    "duration": 0.534,
+    "rms_db": -14.0,
+    "note": "9mm ПМ выстрел 3"
+  },
+  {
+    "file": "shotgun_shot.wav",
+    "category": "weapons",
+    "source": "Dramatic Cat - Saiga-12\\GUNShotg_Saiga 12 Cal.12 DESIGNED Single Shot Core Long_DRCA_SG12_Stereo.wav",
+    "channels": 1,
+    "duration": 0.812,
+    "rms_db": -13.5,
+    "note": "Дробовик 12к выстрел 1"
+  },
+  {
+    "file": "shotgun_shot_2.wav",
+    "category": "weapons",
+    "source": "Dramatic Cat - Saiga-12\\GUNShotg_Saiga 12 Cal.12 DESIGNED Single Shot Core Long_DRCA_SG12_Stereo.wav",
+    "channels": 1,
+    "duration": 0.89,
+    "rms_db": -13.5,
+    "note": "Дробовик 12к выстрел 2"
+  },
+  {
+    "file": "shotgun_shot_3.wav",
+    "category": "weapons",
+    "source": "Pole Position - Franchi SPAS-12 Combat Shotgun\\SPAS-12 - FIRING - Pump Action - Take 1 - 20m In Front - AB - MKH8020.wav",
+    "channels": 1,
+    "duration": 1.299,
+    "rms_db": -13.5,
+    "note": "Помповый SPAS-12 выстрел"
+  },
+  {
+    "file": "aksu_shot.wav",
+    "category": "weapons",
+    "source": "Pole Position - The Warfare 2 Library\\Ak 5 - FIRING - Hit Metal Armor Plate - Single Shots 2 - HANDHELD NEAR SHOOTER - MS - 418-S.wav",
+    "channels": 1,
+    "duration": 0.9,
+    "rms_db": -14.0,
+    "note": "АКС-74У выстрел 1"
+  },
+  {
+    "file": "aksu_shot_2.wav",
+    "category": "weapons",
+    "source": "Pole Position - The Warfare 2 Library\\Ak 5 - FIRING - Hit Metal Armor Plate - Single Shots 2 - HANDHELD NEAR SHOOTER - MS - 418-S.wav",
+    "channels": 1,
+    "duration": 0.9,
+    "rms_db": -14.0,
+    "note": "АКС-74У выстрел 2"
+  },
+  {
+    "file": "aksu_shot_3.wav",
+    "category": "weapons",
+    "source": "Dramatic Cat - SVD Dragunov\\GUNRif_SVD Dragunov 7.62×54R DESIGNED Single Shot Core Long_DRCA_DRAG_Stereo_05.wav",
+    "channels": 1,
+    "duration": 0.71,
+    "rms_db": -14.0,
+    "note": "Мощный винтовочный выстрел"
+  },
+  {
+    "file": "gunshot_distant_echo_1.wav",
+    "category": "weapons",
+    "source": "Pole Position - Colt Python .357 Magnum\\Colt Python 357 Magnum - FIRING - Take 3 - 160m Behind - ORTF - CM4.wav",
+    "channels": 1,
+    "duration": 2.196,
+    "rms_db": -19.0,
+    "note": "Дальнее уличное эхо выстрела 1"
+  },
+  {
+    "file": "gunshot_distant_echo_2.wav",
+    "category": "weapons",
+    "source": "Pole Position - Hammerli 280 22LR\\Hämmerli 280 - FIRING - 170m In Front - DR05.wav",
+    "channels": 1,
+    "duration": 1.298,
+    "rms_db": -19.0,
+    "note": "Дальнее уличное эхо выстрела 2"
+  },
+  {
+    "file": "reload.wav",
+    "category": "weapons",
+    "source": "Pole Position - Desert Eagle .44\\Desert Eagle - VAR SFX - Magazine In and Out - Take 3 - MKH8060.wav",
+    "channels": 1,
+    "duration": 0.97,
+    "rms_db": -18.0,
+    "note": "Перезарядка базовая"
+  },
+  {
+    "file": "reload_pistol.wav",
+    "category": "weapons",
+    "source": "Pole Position - Desert Eagle .44\\Desert Eagle - VAR SFX - Magazine In and Out - Take 3 - MKH8060.wav",
+    "channels": 1,
+    "duration": 0.61,
+    "rms_db": -18.0,
+    "note": "Перезарядка пистолета"
+  },
+  {
+    "file": "reload_shotgun.wav",
+    "category": "weapons",
+    "source": "Pole Position - Franchi SPAS-12 Combat Shotgun\\SPAS-12 - VAR SFX - Pump Action Fast - Close - MS - MKH418s.wav",
+    "channels": 1,
+    "duration": 0.787,
+    "rms_db": -17.5,
+    "note": "Передёргивание помпы дробовика"
+  },
+  {
+    "file": "shotgun_rack.wav",
+    "category": "weapons",
+    "source": "Dramatic Cat - Saiga-12\\GUNMech_Saiga 12 Cal.12 SOURCE Chamber Eject Bullet_DRCA_SG12_MKH416.wav",
+    "channels": 1,
+    "duration": 0.352,
+    "rms_db": -17.5,
+    "note": "Затвор Сайги-12"
+  },
+  {
+    "file": "reload_rifle.wav",
+    "category": "weapons",
+    "source": "Dramatic Cat - SVD Dragunov\\GUNMech_SVD Dragunov 7.62×54R SOURCE Magazine Insert Slow_DRCA_DRAG_CO-100K.wav",
+    "channels": 1,
+    "duration": 0.771,
+    "rms_db": -17.5,
+    "note": "Смена магазина автомата"
+  },
+  {
+    "file": "rifle_cock.wav",
+    "category": "weapons",
+    "source": "Dramatic Cat - SVD Dragunov\\GUNMech_SVD Dragunov 7.62×54R SOURCE Magazine Insert Slow_DRCA_DRAG_CO-100K.wav",
+    "channels": 1,
+    "duration": 0.617,
+    "rms_db": -17.5,
+    "note": "Взвод затвора автомата"
+  },
+  {
+    "file": "pistol_cock.wav",
+    "category": "weapons",
+    "source": "Pole Position - Dan Wesson .445 SuperMag\\Dan Wesson 445 - VAR SFX - Cock Uncock Hammer - MS Decoded - MKH418s.wav",
+    "channels": 1,
+    "duration": 0.6,
+    "rms_db": -18.5,
+    "note": "Взвод затвора/курка пистолета"
+  },
+  {
+    "file": "weapon_switch.wav",
+    "category": "weapons",
+    "source": "Pole Position - Hammerli 280 22LR\\Hämmerli 280 - VAR SFX - Grabs With Gloves - XY - RSM191.wav",
+    "channels": 1,
+    "duration": 0.157,
+    "rms_db": -19.5,
+    "note": "Доставание/смена оружия"
+  },
+  {
+    "file": "empty_click.wav",
+    "category": "weapons",
+    "source": "Pole Position - Dan Wesson .445 SuperMag\\Dan Wesson 445 - VAR SFX - Cock Uncock Hammer - MS Decoded - MKH418s.wav",
+    "channels": 1,
+    "duration": 0.28,
+    "rms_db": -18.5,
+    "note": "Сухой щелчок пустого магазина"
+  },
+  {
+    "file": "shell_casing.wav",
+    "category": "weapons",
+    "source": "Pole Position - Lynx 50 Cal Sniper Rifle\\Lynx 50 - VAR SFX - Shell Ejections - Take 2 - CO100k.wav",
+    "channels": 1,
+    "duration": 0.175,
+    "rms_db": -21.0,
+    "note": "Падение гильзы 1"
+  },
+  {
+    "file": "shell_casing_2.wav",
+    "category": "weapons",
+    "source": "Pole Position - Lynx 50 Cal Sniper Rifle\\Lynx 50 - VAR SFX - Shell Ejections - Take 2 - CO100k.wav",
+    "channels": 1,
+    "duration": 0.541,
+    "rms_db": -21.0,
+    "note": "Падение гильзы 2"
+  },
+  {
+    "file": "bullet_impact_concrete.wav",
+    "category": "impacts",
+    "source": "BluezoneCorp - Stone Impact\\Bluezone_BC0297_stone_impact_015.wav",
+    "channels": 1,
+    "duration": 0.6,
+    "rms_db": -17.0,
+    "note": "Попадание пули в бетон 1"
+  },
+  {
+    "file": "bullet_impact_concrete_2.wav",
+    "category": "impacts",
+    "source": "BluezoneCorp - Stone Impact\\Bluezone_BC0297_stone_impact_hammer_015.wav",
+    "channels": 1,
+    "duration": 0.55,
+    "rms_db": -17.0,
+    "note": "Попадание пули в бетон 2"
+  },
+  {
+    "file": "bullet_impact_metal.wav",
+    "category": "impacts",
+    "source": "Pole Position - The Metal Hit Sweeteners Library\\Iron - Thick - HIT - Hammer.wav",
+    "channels": 1,
+    "duration": 0.171,
+    "rms_db": -16.5,
+    "note": "Рикошет пули о металл 1"
+  },
+  {
+    "file": "bullet_impact_metal_2.wav",
+    "category": "impacts",
+    "source": "Pole Position - The Metal Hit Sweeteners Library\\Spade - HIT - Drumstick - Ring - Mute.wav",
+    "channels": 1,
+    "duration": 0.462,
+    "rms_db": -16.5,
+    "note": "Рикошет пули о металл 2"
+  },
+  {
+    "file": "bullet_impact_flesh.wav",
+    "category": "impacts",
+    "source": "Justsoundeffects - Melee Weapons\\WEAPAxe_Long Two-Handed Axe Flesh Hit_JSE_MW.wav",
+    "channels": 1,
+    "duration": 0.45,
+    "rms_db": -16.5,
+    "note": "Попадание в тело 1"
+  },
+  {
+    "file": "bullet_impact_flesh_2.wav",
+    "category": "impacts",
+    "source": "Justsoundeffects - Melee Weapons\\WEAPAxe_Long Two-Handed Axe Flesh Hit_JSE_MW.wav",
+    "channels": 1,
+    "duration": 0.45,
+    "rms_db": -16.5,
+    "note": "Попадание в тело 2"
+  },
+  {
+    "file": "explosion.wav",
+    "category": "impacts",
+    "source": "DavidDumais - Explosion SFX Pack\\EXPLReal_Medium Realistic Explosion 15_DDUMAIS_NONE.wav",
+    "channels": 1,
+    "duration": 2.34,
+    "rms_db": -13.0,
+    "note": "Мощный взрыв"
+  },
+  {
+    "file": "explosion_car.wav",
+    "category": "impacts",
+    "source": "DavidDumais - Explosion SFX Pack\\DESTRCrsh_Designed Car Explosion With Metal Breaking And Glass Shattering  06_DDUMAIS_NONE.wav",
+    "channels": 1,
+    "duration": 3.796,
+    "rms_db": -13.0,
+    "note": "Взрыв автомобиля со стеклом и металлом"
+  },
+  {
+    "file": "explosion_distant.wav",
+    "category": "impacts",
+    "source": "Pole Position - The Warfare 2 Library\\Tank Mine - EXPLOSION - Mounted on Metal Beam - DISTANT - AMBEO BLD.wav",
+    "channels": 1,
+    "duration": 2.357,
+    "rms_db": -17.0,
+    "note": "Далёкий грохот взрыва"
+  },
+  {
+    "file": "glass_break.wav",
+    "category": "impacts",
+    "source": "Mechanical Wave - Glass\\GLASBrk_Glass Break Hit_04_MWSFX_GL.wav",
+    "channels": 1,
+    "duration": 1.126,
+    "rms_db": -16.0,
+    "note": "Разбитие стекла 1"
+  },
+  {
+    "file": "glass_break_2.wav",
+    "category": "impacts",
+    "source": "Sonic Bat - Videogame Foley Essentials Vol. II\\SBvfe2_Glass 114.wav",
+    "channels": 1,
+    "duration": 0.487,
+    "rms_db": -16.5,
+    "note": "Разбитие стекла 2"
+  },
+  {
+    "file": "punch.wav",
+    "category": "combat",
+    "source": "Justsoundeffects - Gore Mini Pack\\GOREFlsh_Flesh Drops on Floor 03_JSE_GMP.wav",
+    "channels": 1,
+    "duration": 0.399,
+    "rms_db": -16.0,
+    "note": "Удар кулаком"
+  },
+  {
+    "file": "punch_2.wav",
+    "category": "combat",
+    "source": "Justsoundeffects - Gore Mini Pack\\GOREFlsh_Flesh Drops on Floor 03_JSE_GMP.wav",
+    "channels": 1,
+    "duration": 0.353,
+    "rms_db": -16.0,
+    "note": "Удар кулаком 2"
+  },
+  {
+    "file": "baton_hit.wav",
+    "category": "combat",
+    "source": "Justsoundeffects - Gore Mini Pack\\GOREBone_Bone Breaks Celery 01_JSE_GMP.wav",
+    "channels": 1,
+    "duration": 0.125,
+    "rms_db": -15.5,
+    "note": "Удар битой/дубинкой"
+  },
+  {
+    "file": "melee_swing.wav",
+    "category": "combat",
+    "source": "Rescopic Sound - Distinct Whooshes\\WHSH_Airy-Whoosh Wind Gust 11_RSCPC_DW.wav",
+    "channels": 1,
+    "duration": 0.446,
+    "rms_db": -18.5,
+    "note": "Размашистый свист биты/удара"
+  },
+  {
+    "file": "car_start.wav",
+    "category": "vehicles",
+    "source": "Dramatic Cat - Audi Q2\\VEHCar_Audi Q2 ONBOARD Turn On Start Long Idle Stop Shutoff EXHAUST CENTER_DRCA_AUQ2_UsiPro.wav",
+    "channels": 1,
+    "duration": 2.295,
+    "rms_db": -17.5,
+    "note": "Запуск двигателя авто"
+  },
+  {
+    "file": "car_start_fail.wav",
+    "category": "vehicles",
+    "source": "Bryan Gold - 1967 Corvette Convertible Work-Up\\VEHCar_1967 Corvette OnBoard-Group B  ENGINE MIC, False Start_GoldSND_M1C 101419_aaOVPB0iRHSk.wav",
+    "channels": 1,
+    "duration": 2.066,
+    "rms_db": -17.5,
+    "note": "Неудачный пуск стартера при угоне"
+  },
+  {
+    "file": "car_horn.wav",
+    "category": "vehicles",
+    "source": "Dramatic Cat - Audi Q7\\VEHHorn_Audi Q7 EXTERIOR Horn Short And Long MONO_DRCA_AUQ7_Kmr81i.wav",
+    "channels": 1,
+    "duration": 0.94,
+    "rms_db": -16.5,
+    "note": "Сигнал авто"
+  },
+  {
+    "file": "car_horn_2.wav",
+    "category": "vehicles",
+    "source": "Justsoundeffects - Renault R4\\VEHHorn_Renault R4 GTL Horn Signal 01 Interior_JSE_RR4_Mono.wav",
+    "channels": 1,
+    "duration": 0.619,
+    "rms_db": -17.0,
+    "note": "Сигнал старой девятки"
+  },
+  {
+    "file": "door_car.wav",
+    "category": "vehicles",
+    "source": "Bryan Gold - 1967 Corvette Convertible Work-Up\\VEHDoor_1967 Corvette EXT-Drivers Door Open & Close 03_GoldSND_M1C 101419_aayuRl#mUfTk.wav",
+    "channels": 1,
+    "duration": 0.7,
+    "rms_db": -18.0,
+    "note": "Открытие двери авто"
+  },
+  {
+    "file": "door_car_close.wav",
+    "category": "vehicles",
+    "source": "Bryan Gold - 1967 Corvette Convertible Work-Up\\VEHDoor_1967 Corvette EXT-Drivers Door Open & Close 03_GoldSND_M1C 101419_aayuRl#mUfTk.wav",
+    "channels": 1,
+    "duration": 0.638,
+    "rms_db": -17.5,
+    "note": "Захлопывание двери авто"
+  },
+  {
+    "file": "trunk_open.wav",
+    "category": "vehicles",
+    "source": "InMotionAudio - UK Police Vehicle\\VEHDoor_PoliceFordTransitVan_CellDoor02_InMotionAudio_UKPoliceVehicleSamples.wav",
+    "channels": 1,
+    "duration": 0.865,
+    "rms_db": -18.0,
+    "note": "Открытие багажника / двери фургона"
+  },
+  {
+    "file": "car_lock_pick.wav",
+    "category": "vehicles",
+    "source": "InMotionAudio - UK Police Vehicle\\VEHMech_PoliceFordTransitVan__CellDoor_LockOpen02_InMotionAudio_UKPoliceVehicleSamples.wav",
+    "channels": 1,
+    "duration": 0.58,
+    "rms_db": -18.5,
+    "note": "Взлом замка авто отмычкой"
+  },
+  {
+    "file": "handbrake_pull.wav",
+    "category": "vehicles",
+    "source": "Pole Position - Porsche Carrera GT 2005\\Porsche, Carrera, GT, t11, Var SFX, Parking Brake, Interior, Left, DPA4061.wav",
+    "channels": 1,
+    "duration": 0.419,
+    "rms_db": -18.0,
+    "note": "Щелчок ручника"
+  },
+  {
+    "file": "gear_shift_clunk.wav",
+    "category": "vehicles",
+    "source": "Pole Position - Ford Fiesta WRC2 2022\\Ford Fiesta WRC2 - t10 - VAR SFX - Gear Stick Movement - MS Decoded - RSM191.wav",
+    "channels": 1,
+    "duration": 0.442,
+    "rms_db": -19.0,
+    "note": "Переключение КПП"
+  },
+  {
+    "file": "gear_shift_exhaust_pop.wav",
+    "category": "vehicles",
+    "source": "Wavemotion - Rally Legend\\VEHRace-EXT_Rally Car-Race Start 03_WM_RALLYLEGEND.wav",
+    "channels": 1,
+    "duration": 0.65,
+    "rms_db": -16.5,
+    "note": "Прострел выхлопа при переключении"
+  },
+  {
+    "file": "suspension_bump.wav",
+    "category": "vehicles",
+    "source": "Pole Position - Polaris Sportsman 500 XP 2006\\Polaris Sportsman 500 - t12 - VAR SFX - Suspension Movement - EXHAUST - DPA4062.wav",
+    "channels": 1,
+    "duration": 0.45,
+    "rms_db": -18.0,
+    "note": "Удар подвески на кочке"
+  },
+  {
+    "file": "tire_burnout.wav",
+    "category": "vehicles",
+    "source": "Wavemotion - Rally Legend\\VEHRace-EXT_Rally Car-Race Start 03_WM_RALLYLEGEND.wav",
+    "channels": 1,
+    "duration": 2.2,
+    "rms_db": -17.5,
+    "note": "Пробуксовка и визг старта"
+  },
+  {
+    "file": "car_impact_light.wav",
+    "category": "vehicles",
+    "source": "Mechanical Wave - Torturing Metal\\METLCrsh_Drop Fall Metal Rattle Scrap Debris_06_MWSFX_TM.wav",
+    "channels": 1,
+    "duration": 0.686,
+    "rms_db": -16.5,
+    "note": "Лёгкое ДТП / царапина"
+  },
+  {
+    "file": "car_impact_heavy.wav",
+    "category": "vehicles",
+    "source": "Mechanical Wave - Torturing Metal\\METLImpt_Metal Impact-03_MWSFX_TM.wav",
+    "channels": 1,
+    "duration": 0.711,
+    "rms_db": -14.5,
+    "note": "Сильный удар авто"
+  },
+  {
+    "file": "crash.wav",
+    "category": "vehicles",
+    "source": "DavidDumais - Explosion SFX Pack\\DESTRCrsh_Designed Car Explosion With Metal Breaking And Glass Shattering  06_DDUMAIS_NONE.wav",
+    "channels": 1,
+    "duration": 1.796,
+    "rms_db": -14.5,
+    "note": "Жёсткая авария с металлом и стеклом"
+  },
+  {
+    "file": "plane_takeoff.wav",
+    "category": "vehicles",
+    "source": "Pole Position - The Aircraft Ambient Library\\P51 Mustang - TAKE OFF - By - DPA4017.wav",
+    "channels": 1,
+    "duration": 4.5,
+    "rms_db": -16.0,
+    "note": "Разгон самолёта на взлётке"
+  },
+  {
+    "file": "plane_stall_warning.wav",
+    "category": "vehicles",
+    "source": "Pole Position - Beechcraft Baron 58 1969\\Beechcraft Baron 58 - t12 - VAR SFX - Stall Warning - MS Decoded - RSM191.wav",
+    "channels": 2,
+    "duration": 1.5,
+    "rms_db": -17.0,
+    "note": "Сирена тревоги в самолёте"
+  },
+  {
+    "file": "footstep_asphalt_1.wav",
+    "category": "footsteps",
+    "source": "InMotionAudio - UK Police Vehicle\\VEHMisc_PoliceFordTransitVan_CellFoley02_InMotionAudio_UKPoliceVehicleSamples.wav",
+    "channels": 1,
+    "duration": 0.27,
+    "rms_db": -22.0,
+    "note": "Шаг асфальт 1"
+  },
+  {
+    "file": "footstep_asphalt_2.wav",
+    "category": "footsteps",
+    "source": "InMotionAudio - UK Police Vehicle\\VEHMisc_PoliceFordTransitVan_CellFoley02_InMotionAudio_UKPoliceVehicleSamples.wav",
+    "channels": 1,
+    "duration": 0.27,
+    "rms_db": -22.0,
+    "note": "Шаг асфальт 2"
+  },
+  {
+    "file": "footstep_asphalt_3.wav",
+    "category": "footsteps",
+    "source": "Sonic Bat - Videogame Foley Essentials Vol. II\\SBvfe2_Medium Rock Dropping 011.wav",
+    "channels": 1,
+    "duration": 0.26,
+    "rms_db": -22.0,
+    "note": "Шаг асфальт 3"
+  },
+  {
+    "file": "footstep_concrete_1.wav",
+    "category": "footsteps",
+    "source": "BluezoneCorp - Stone Impact\\Bluezone_BC0297_stone_impact_015.wav",
+    "channels": 1,
+    "duration": 0.26,
+    "rms_db": -22.0,
+    "note": "Шаг бетон 1"
+  },
+  {
+    "file": "footstep_concrete_2.wav",
+    "category": "footsteps",
+    "source": "BluezoneCorp - Stone Impact\\Bluezone_BC0297_stone_impact_hammer_015.wav",
+    "channels": 1,
+    "duration": 0.26,
+    "rms_db": -22.0,
+    "note": "Шаг бетон 2"
+  },
+  {
+    "file": "footstep_grass_1.wav",
+    "category": "footsteps",
+    "source": "InMotionAudio - Sound of the Corn\\VEGELeaf_CornLeafMovements02_InMotionAudio_SoundoftheCorn.wav",
+    "channels": 1,
+    "duration": 0.32,
+    "rms_db": -23.0,
+    "note": "Шаг трава 1"
+  },
+  {
+    "file": "footstep_grass_2.wav",
+    "category": "footsteps",
+    "source": "InMotionAudio - Sound of the Corn\\VEGELeaf_CornLeafMovements02_InMotionAudio_SoundoftheCorn.wav",
+    "channels": 1,
+    "duration": 0.32,
+    "rms_db": -23.0,
+    "note": "Шаг трава 2"
+  },
+  {
+    "file": "footstep_grass_3.wav",
+    "category": "footsteps",
+    "source": "InMotionAudio - Sound of the Corn\\VEGELeaf_CornLeafMovements02_InMotionAudio_SoundoftheCorn.wav",
+    "channels": 1,
+    "duration": 0.32,
+    "rms_db": -23.0,
+    "note": "Шаг трава 3"
+  },
+  {
+    "file": "footstep_grass_4.wav",
+    "category": "footsteps",
+    "source": "Sonic Bat - Videogame Foley Essentials Vol. II\\SBvfe2_Dry Tree Branches Contact 024.wav",
+    "channels": 1,
+    "duration": 0.309,
+    "rms_db": -23.0,
+    "note": "Шаг трава/ветки 4"
+  },
+  {
+    "file": "footstep_gravel_1.wav",
+    "category": "footsteps",
+    "source": "Sonic Bat - Videogame Foley Essentials Vol. II\\SBvfe2_Medium Rock Dropping 011.wav",
+    "channels": 1,
+    "duration": 0.3,
+    "rms_db": -22.0,
+    "note": "Шаг гравий 1"
+  },
+  {
+    "file": "footstep_gravel_2.wav",
+    "category": "footsteps",
+    "source": "InMotionAudio - Wood\\WOODImpt_Drops20_InMotionAudio_Wood.wav",
+    "channels": 1,
+    "duration": 0.259,
+    "rms_db": -22.0,
+    "note": "Шаг гравий 2"
+  },
+  {
+    "file": "footstep_gravel_3.wav",
+    "category": "footsteps",
+    "source": "InMotionAudio - Wood\\WOODFric_Scrapes09_InMotionAudio_Wood.wav",
+    "channels": 1,
+    "duration": 0.256,
+    "rms_db": -22.0,
+    "note": "Шаг гравий 3"
+  },
+  {
+    "file": "footstep_metal_1.wav",
+    "category": "footsteps",
+    "source": "Pole Position - The Metal Hit Sweeteners Library\\Iron - Thick - HIT - Hammer.wav",
+    "channels": 1,
+    "duration": 0.181,
+    "rms_db": -22.0,
+    "note": "Шаг металл 1"
+  },
+  {
+    "file": "footstep_metal_2.wav",
+    "category": "footsteps",
+    "source": "Pole Position - The Metal Hit Sweeteners Library\\Oil Barrel - HIT - Hammer - Take 2.wav",
+    "channels": 1,
+    "duration": 0.3,
+    "rms_db": -22.0,
+    "note": "Шаг металл 2"
+  },
+  {
+    "file": "footstep_metal_3.wav",
+    "category": "footsteps",
+    "source": "Mechanical Wave - Torturing Metal\\METLCrsh_Drop Fall Metal Rattle Scrap Debris_06_MWSFX_TM.wav",
+    "channels": 1,
+    "duration": 0.286,
+    "rms_db": -22.0,
+    "note": "Шаг металл 3"
+  },
+  {
+    "file": "jump.wav",
+    "category": "footsteps",
+    "source": "InMotionAudio - Torn T-Shirt\\CLOTHRip_CottonRips13_InMotionAudio_TornTShirt.wav",
+    "channels": 1,
+    "duration": 0.29,
+    "rms_db": -20.0,
+    "note": "Рывок прыжка и одежды"
+  },
+  {
+    "file": "land.wav",
+    "category": "footsteps",
+    "source": "Mechanical Wave - Cardboard and Paper\\OBJPack_Big Cardboard Box Impact_ 02_MWSFX_CDAP.wav",
+    "channels": 1,
+    "duration": 0.38,
+    "rms_db": -18.5,
+    "note": "Приземление на землю"
+  },
+  {
+    "file": "player_gasp.wav",
+    "category": "footsteps",
+    "source": "UberDuo - Inhale – Owen – Character Playset\\HMNBrth_Human, Adult, Male, Breath, Surprise, Gasp_UberDuo_INHL_17.wav",
+    "channels": 1,
+    "duration": 0.547,
+    "rms_db": -18.0,
+    "note": "Тяжёлый вдох/удар"
+  },
+  {
+    "file": "smoke_inhale.wav",
+    "category": "cutscene",
+    "source": "UberDuo - Inhale – Owen – Character Playset\\HMNBrth_Human, Adult, Male, Smoking 3_UberDuo_INHL.wav",
+    "channels": 1,
+    "duration": 1.8,
+    "rms_db": -21.0,
+    "note": "Затяжка сигаретой"
+  },
+  {
+    "file": "ui_click.wav",
+    "category": "ui",
+    "source": "CB Sounddesign - Activation 2\\UIClick_UI Click 33_CB Sounddesign_ACTIVATION2.wav",
+    "channels": 2,
+    "duration": 0.105,
+    "rms_db": -16.5,
+    "note": "Клик интерфейса"
+  },
+  {
+    "file": "ui_hover.wav",
+    "category": "ui",
+    "source": "Rescopic Sound - User Interaction\\UIClick_Select Middle 29_RSCPC_USIN.wav",
+    "channels": 2,
+    "duration": 0.163,
+    "rms_db": -19.0,
+    "note": "Наведение в меню"
+  },
+  {
+    "file": "ui_open.wav",
+    "category": "ui",
+    "source": "Rescopic Sound - User Interaction\\UIMvmt_Window Open Thin 05_RSCPC_USIN.wav",
+    "channels": 2,
+    "duration": 0.446,
+    "rms_db": -17.5,
+    "note": "Открытие окна/меню"
+  },
+  {
+    "file": "ui_close.wav",
+    "category": "ui",
+    "source": "Doex Studio - Qantum UI\\UI_Window_MEDIUM_SlideMetal_02_CLOSED.wav",
+    "channels": 2,
+    "duration": 0.08,
+    "rms_db": -17.5,
+    "note": "Закрытие окна/меню"
+  },
+  {
+    "file": "ui_tab.wav",
+    "category": "ui",
+    "source": "Doex Studio - Qantum UI\\UI_Select_Plastic_05.wav",
+    "channels": 2,
+    "duration": 0.043,
+    "rms_db": -18.0,
+    "note": "Переключение вкладки / колеса оружия"
+  },
+  {
+    "file": "ui_waypoint.wav",
+    "category": "ui",
+    "source": "Rescopic Sound - User Interaction\\UIAlert_Confirm Middle 12_RSCPC_USIN.wav",
+    "channels": 2,
+    "duration": 0.55,
+    "rms_db": -16.5,
+    "note": "Метка GPS на карте"
+  },
+  {
+    "file": "ui_map_open.wav",
+    "category": "ui",
+    "source": "CB Sounddesign - Activation 2\\UIMvmt_UI Zooms 103_CB Soudndesign_ACTIVATION2.wav",
+    "channels": 2,
+    "duration": 0.587,
+    "rms_db": -17.0,
+    "note": "Открытие 3D-карты"
+  },
+  {
+    "file": "ui_map_close.wav",
+    "category": "ui",
+    "source": "CB Sounddesign - Activation 2\\UIMvmt_UI Zooms 103_CB Soudndesign_ACTIVATION2.wav",
+    "channels": 2,
+    "duration": 0.457,
+    "rms_db": -18.0,
+    "note": "Закрытие 3D-карты"
+  },
+  {
+    "file": "ui_error.wav",
+    "category": "ui",
+    "source": "Doex Studio - Qantum UI\\UI_Noisy_Impact_09.wav",
+    "channels": 2,
+    "duration": 0.45,
+    "rms_db": -17.0,
+    "note": "Ошибка / отказ"
+  },
+  {
+    "file": "hitmarker.wav",
+    "category": "ui",
+    "source": "BluezoneCorp - Tiny Gears - Small Mechanism\\Bluezone_BC0301_tiny_gears_small_mechanism_click_003.wav",
+    "channels": 2,
+    "duration": 0.054,
+    "rms_db": -15.5,
+    "note": "Чёткий хитмаркер попадания"
+  },
+  {
+    "file": "mission_start.wav",
+    "category": "gta6",
+    "source": "BluezoneCorp - Modern Cinematic Impact\\Bluezone_BC0294_modern_cinematic_impact_percussion_009.wav",
+    "channels": 2,
+    "duration": 1.979,
+    "rms_db": -15.5,
+    "note": "Старт миссии"
+  },
+  {
+    "file": "mission_step.wav",
+    "category": "gta6",
+    "source": "CB Sounddesign - Activation 2\\UIMisc_Feedback 36 up_CB Sounddesign_ACTIVATION2.wav",
+    "channels": 2,
+    "duration": 0.647,
+    "rms_db": -16.5,
+    "note": "Обновление задачи миссии"
+  },
+  {
+    "file": "mission_complete.wav",
+    "category": "gta6",
+    "source": "Orbital Emitter - Cinematic Transitions for Editors Volume 2\\112,StringsSectionRiser.wav",
+    "channels": 2,
+    "duration": 2.876,
+    "rms_db": -16.0,
+    "note": "Миссия пройдена"
+  },
+  {
+    "file": "wasted_boom.wav",
+    "category": "gta6",
+    "source": "BluezoneCorp - Modern Cinematic Impact\\Bluezone_BC0294_modern_cinematic_impact_boom_003.wav",
+    "channels": 2,
+    "duration": 3.5,
+    "rms_db": -14.0,
+    "note": "Глубокий бас-удар при провале/потрачено"
+  },
+  {
+    "file": "chapter_title_boom.wav",
+    "category": "gta6",
+    "source": "Jake Fielding - Haunted Metal Vol.3 - Cinematic Tones & Textures\\DSGNTonl_Deep Metallic Hits, Epic, Sub, Bass_JF_Haunted Metal Vol 3_12.wav",
+    "channels": 2,
+    "duration": 3.329,
+    "rms_db": -15.0,
+    "note": "Бас-удар под розовый титр главы GTA 6"
+  },
+  {
+    "file": "switch_whoosh_up.wav",
+    "category": "gta6",
+    "source": "Rescopic Sound - Distinct Whooshes\\WHSH_Airy-Whoosh Wind Gust 11_RSCPC_DW.wav",
+    "channels": 2,
+    "duration": 0.855,
+    "rms_db": -17.0,
+    "note": "Взлёт камеры при переключении Олег <-> Аля"
+  },
+  {
+    "file": "switch_whoosh_down.wav",
+    "category": "gta6",
+    "source": "Rescopic Sound - Distinct Whooshes\\WHSH_Airy-Whoosh Wind Gust 11_RSCPC_DW.wav",
+    "channels": 2,
+    "duration": 1.0,
+    "rms_db": -17.0,
+    "note": "Спуск камеры на второго героя"
+  },
+  {
+    "file": "switch_pulse.wav",
+    "category": "gta6",
+    "source": "Jake Fielding - Haunted Metal Vol.1 - Cinematic Hits & Impacts\\DSGNBoom_Cinematic Metallic Hit, Boom, Trailer, Sub_JF_Haunted Metal Vol 1_02.wav",
+    "channels": 2,
+    "duration": 1.07,
+    "rms_db": -16.0,
+    "note": "Импульс переключения персонажа"
+  },
+  {
+    "file": "wanted_star_bass.wav",
+    "category": "gta6",
+    "source": "Mechanical Wave - Cinematic Feel\\DSGNBoom_Cinematic Hit_MWSFX_CF 05.wav",
+    "channels": 2,
+    "duration": 1.415,
+    "rms_db": -15.5,
+    "note": "Появление звезды розыска"
+  },
+  {
+    "file": "wanted_spotted_bass.wav",
+    "category": "gta6",
+    "source": "Mechanical Wave - Cinematic Feel\\DSGNBram_Cinematic Horn_MWSFX_CF 05.wav",
+    "channels": 2,
+    "duration": 1.379,
+    "rms_db": -15.5,
+    "note": "Копы заметили игрока"
+  },
+  {
+    "file": "wanted_lockdown_shift.wav",
+    "category": "gta6",
+    "source": "Mechanical Wave - Cinematic Feel\\DSGNMisc_Gore Downshifter_MWSFX_CF 01.wav",
+    "channels": 2,
+    "duration": 1.8,
+    "rms_db": -15.5,
+    "note": "Сдвиг в оцепление / поиск"
+  },
+  {
+    "file": "omon_arrival.wav",
+    "category": "gta6",
+    "source": "Orbital Emitter - Cinematic Transitions for Editors Volume 2\\27,Searing.wav",
+    "channels": 2,
+    "duration": 2.493,
+    "rms_db": -15.5,
+    "note": "Прибытие ОМОНа"
+  },
+  {
+    "file": "low_hp_alert.wav",
+    "category": "gta6",
+    "source": "InMotionAudio - Morse Code\\COMTelm4_SOS_InMotionAudio_MorseCodeSamples.wav",
+    "channels": 2,
+    "duration": 1.2,
+    "rms_db": -19.0,
+    "note": "Тревога низкого HP"
+  },
+  {
+    "file": "cash_register.wav",
+    "category": "props",
+    "source": "BluezoneCorp - Tiny Gears - Small Mechanism\\Bluezone_BC0301_tiny_gears_small_mechanism_click_complex_011.wav",
+    "channels": 1,
+    "duration": 0.25,
+    "rms_db": -17.0,
+    "note": "Открытие кассы"
+  },
+  {
+    "file": "pickup_cash.wav",
+    "category": "props",
+    "source": "Mechanical Wave - Cardboard and Paper\\PAPRHndl_Paper Sheet Crumple_ 04_MWSFX_CDAP.wav",
+    "channels": 2,
+    "duration": 0.4,
+    "rms_db": -18.0,
+    "note": "Подбор пачки денег"
+  },
+  {
+    "file": "handcuff.wav",
+    "category": "props",
+    "source": "Mechanical Wave - Sound Effects Collection\\TOOLHand_Shears Slide Open Close_ 01_MWSFX_SEC.wav",
+    "channels": 1,
+    "duration": 0.518,
+    "rms_db": -17.5,
+    "note": "Щелчок наручников"
+  },
+  {
+    "file": "repair_wrench.wav",
+    "category": "props",
+    "source": "UberDuo - The Workshop Audio Playset\\TOOLHand_Bar Clamp, Screw, Tighten_UberDuo_TOOL.wav",
+    "channels": 1,
+    "duration": 1.03,
+    "rms_db": -18.5,
+    "note": "Ремонт гаечным ключом в СТО"
+  },
+  {
+    "file": "eat_drink.wav",
+    "category": "props",
+    "source": "Eiravaein Works - Flask\\OBJCont_Flask,glass,figuredbottle,realcork,liquid,remove,squeak,slosh,alt4_EWKR.wav",
+    "channels": 1,
+    "duration": 0.862,
+    "rms_db": -18.5,
+    "note": "Еда/питьё у киоска"
+  },
+  {
+    "file": "factory_horn.wav",
+    "category": "props",
+    "source": "Pole Position - Steam Engine Model\\Steam Engine Model - Engine - Whistle Short - CO-100k - Pitched Down 3 Octaves.wav",
+    "channels": 1,
+    "duration": 3.2,
+    "rms_db": -17.5,
+    "note": "Гудок завода Барнаулмаш"
+  },
+  {
+    "file": "thunder.wav",
+    "category": "weather",
+    "source": "Bolt - Backyard Rain & Thunder - Suburban Rain Recordings\\RAIN_Distant Thunder and Rain Long Thunderstorm C_BOLT_BackyardRain_UsiPro.wav",
+    "channels": 2,
+    "duration": 4.5,
+    "rms_db": -18.0,
+    "note": "Раскат грома 1"
+  },
+  {
+    "file": "thunder_2.wav",
+    "category": "weather",
+    "source": "Sonik Sound Library - Spatial Rain & Thunders\\THUN_Weather, Rain, Light Rain with Thuder Rumbles and Vehicles Passing on Wet Floor_KS_Spatial Rain & Thunders-Stereo_KSL_KS010.wav",
+    "channels": 2,
+    "duration": 4.5,
+    "rms_db": -18.0,
+    "note": "Раскат грома 2"
+  },
+  {
+    "file": "welding_sparks.wav",
+    "category": "cutscene",
+    "source": "Jake Fielding - Symphony of Steel - Steelwork Ambiences\\METLFric_Steel Welding & Grinding, Machine, Industrial_JF_SoS.wav",
+    "channels": 1,
+    "duration": 2.8,
+    "rms_db": -18.5,
+    "note": "Сварка на СТО Валерчика"
+  },
+  {
+    "file": "crowbar_pry.wav",
+    "category": "cutscene",
+    "source": "InMotionAudio - Wood\\WOODBrk_Snap09_InMotionAudio_Wood.wav",
+    "channels": 1,
+    "duration": 0.719,
+    "rms_db": -17.5,
+    "note": "Взлом ящика/багажника монтировкой"
+  },
+  {
+    "file": "wooden_door_open.wav",
+    "category": "cutscene",
+    "source": "Rogue Waves - Creaking Door\\DOORCreak_Wooden Door, Opening and Closing 09_RogueWaves_CreakingDoor.wav",
+    "channels": 1,
+    "duration": 1.198,
+    "rms_db": -19.0,
+    "note": "Открытие деревянной двери"
+  },
+  {
+    "file": "wooden_door_close.wav",
+    "category": "cutscene",
+    "source": "Rogue Waves - Creaking Door\\DOORCreak_Wooden Door, Door Slams, Impacts, 3_RogueWaves_CreakingDoor.wav",
+    "channels": 1,
+    "duration": 0.8,
+    "rms_db": -17.5,
+    "note": "Хлопок двери"
+  },
+  {
+    "file": "metal_gate_creak.wav",
+    "category": "cutscene",
+    "source": "Jake Fielding - Squeaky Gates\\DOORGate_Metal Gate Spring Latch Mechanism, Screech_Jake Fielding_Squeaky Gates_01.wav",
+    "channels": 1,
+    "duration": 1.497,
+    "rms_db": -19.0,
+    "note": "Металлическая калитка/ворота"
+  },
+  {
+    "file": "hack_beep.wav",
+    "category": "cutscene",
+    "source": "UberDuo - The Mountain Townhouse Audio Playset\\BEEPAppl_Microwave, Beeps_UberDuo_TOWN.wav",
+    "channels": 2,
+    "duration": 0.45,
+    "rms_db": -18.0,
+    "note": "Писк взлома щитка / жучка"
+  },
+  {
+    "file": "tracker_beep.wav",
+    "category": "cutscene",
+    "source": "InMotionAudio - Morse Code\\COMTelm1_Left Parenthesis_InMotionAudio_MorseCodeSamples.wav",
+    "channels": 1,
+    "duration": 0.5,
+    "rms_db": -18.5,
+    "note": "Писк GPS-маячка в сумке"
+  },
+  {
+    "file": "c4_plant.wav",
+    "category": "cutscene",
+    "source": "BluezoneCorp - Industrial Lever Switch\\Bluezone_BC0302_industrial_lever_switch_small_003.wav",
+    "channels": 1,
+    "duration": 0.37,
+    "rms_db": -17.5,
+    "note": "Установка/кнопка взрывчатки"
+  },
+  {
+    "file": "lighter_click.wav",
+    "category": "cutscene",
+    "source": "BluezoneCorp - High Voltage\\Bluezone_BC0299_electricity_electronic_lighter_button_click_on_off_002_02.wav",
+    "channels": 1,
+    "duration": 0.45,
+    "rms_db": -19.0,
+    "note": "Щелчок зажигалки"
+  },
+  {
+    "file": "paper_rustle.wav",
+    "category": "cutscene",
+    "source": "Mechanical Wave - Cardboard and Paper\\PAPRHndl_Large Book Squeak Page Turn_ 01_MWSFX_CDAP.wav",
+    "channels": 1,
+    "duration": 0.757,
+    "rms_db": -20.0,
+    "note": "Шелест папки с документами"
+  },
+  {
+    "file": "zipper_vest.wav",
+    "category": "cutscene",
+    "source": "InMotionAudio - Mask Foley\\FOLYMisc_FabricMask_Movement06_InMotionAudio_MaskFoley.wav",
+    "channels": 1,
+    "duration": 0.65,
+    "rms_db": -20.0,
+    "note": "Надевание бронежилета/куртки"
+  },
+  {
+    "file": "water_splash_heavy.wav",
+    "category": "cutscene",
+    "source": "BluezoneCorp - Designed Water\\Bluezone_BC0298_designed_water_impact_006.wav",
+    "channels": 1,
+    "duration": 2.2,
+    "rms_db": -16.0,
+    "note": "Падение машины/тела в Обь"
+  },
+  {
+    "file": "metal_barrel_hit.wav",
+    "category": "impacts",
+    "source": "Pole Position - The Metal Hit Sweeteners Library\\Oil Barrel - HIT - Hammer - Take 2.wav",
+    "channels": 1,
+    "duration": 0.447,
+    "rms_db": -16.5,
+    "note": "Удар по металлической бочке"
+  },
+  {
+    "file": "car_engine_idle_loop.wav",
+    "category": "vehicles",
+    "source": "Dramatic Cat - Audi Q2\\VEHCar_Audi Q2 ONBOARD Turn On Start Long Idle Stop Shutoff EXHAUST CENTER_DRCA_AUQ2_UsiPro.wav",
+    "channels": 1,
+    "duration": 4.5,
+    "rms_db": -19.0,
+    "note": "Холостой ход седана (Audi Q2)"
+  },
+  {
+    "file": "car_engine_loop.ogg",
+    "category": "vehicles",
+    "source": "Dramatic Cat - Audi Q2\\VEHCar_Audi Q2 ONBOARD Driving Sequence With Revs Up And Down EXHAUST RIGHT_DRCA_AUQ2_MKH8040.wav",
+    "channels": 1,
+    "duration": 4.5,
+    "rms_db": -19.0,
+    "note": "Базовый цикл двигателя"
+  },
+  {
+    "file": "car_engine_lvl0.ogg",
+    "category": "vehicles",
+    "source": "Pole Position - Citroen C5 2002\\Citroen C5 - t6 - ONBRD - STEADY RPMS - Drive - EXHAUST - Mix.wav",
+    "channels": 1,
+    "duration": 4.5,
+    "rms_db": -19.0,
+    "note": "Низкие обороты (ВАЗ/седан)"
+  },
+  {
+    "file": "car_engine_lvl1.ogg",
+    "category": "vehicles",
+    "source": "Dramatic Cat - Audi Q2\\VEHCar_Audi Q2 ONBOARD Driving Sequence With Revs Up And Down EXHAUST RIGHT_DRCA_AUQ2_MKH8040.wav",
+    "channels": 1,
+    "duration": 4.5,
+    "rms_db": -18.5,
+    "note": "Средние обороты 1"
+  },
+  {
+    "file": "car_engine_mid_loop.wav",
+    "category": "vehicles",
+    "source": "Dramatic Cat - Audi Q7\\VEHCar_Audi Q7 ONBOARD Driving Sequence With Various Accelerations And Decelerations 02 ENGINE INTAKE_DRCA_AUQ7_MikroUsi.wav",
+    "channels": 1,
+    "duration": 4.5,
+    "rms_db": -18.5,
+    "note": "Средние обороты (Audi Q7)"
+  },
+  {
+    "file": "car_engine_lvl2.ogg",
+    "category": "vehicles",
+    "source": "Pole Position - Peugeot 208 JWRC 2020\\Peugeot 208 JWRC - t8 - ONBRD - FAST - Drive Various - ENGINE - Intake - DPA4062.wav",
+    "channels": 1,
+    "duration": 4.5,
+    "rms_db": -18.0,
+    "note": "Высокие обороты 2"
+  },
+  {
+    "file": "car_engine_lvl3.ogg",
+    "category": "vehicles",
+    "source": "Pole Position - Ferrari 458 2013\\Ferrari 458 Straight Pipes - t5 - ONBRD - RAMPS - Drive Stop Off - EXHAUST - Left - DPA4062.wav",
+    "channels": 1,
+    "duration": 4.5,
+    "rms_db": -18.0,
+    "note": "Максимальные обороты 3"
+  },
+  {
+    "file": "car_engine_high_loop.wav",
+    "category": "vehicles",
+    "source": "Pole Position - Peugeot 208 JWRC 2020\\Peugeot 208 JWRC - t8 - ONBRD - FAST - Drive Various - ENGINE - Intake - DPA4062.wav",
+    "channels": 1,
+    "duration": 4.5,
+    "rms_db": -18.0,
+    "note": "Спортивный рев (высокие)"
+  },
+  {
+    "file": "car_engine_v8_loop.wav",
+    "category": "vehicles",
+    "source": "Pole Position - Range Rover 4.4 SDV8\\Range Rover SDV8 - t10 - ONBRD - CIRCLING - Start Drive Stop Off - EXHAUST - Right - RE50.wav",
+    "channels": 1,
+    "duration": 4.5,
+    "rms_db": -18.0,
+    "note": "Двигатель V8 (внедорожник Range Rover SDV8)"
+  },
+  {
+    "file": "tire_roll_asphalt_loop.wav",
+    "category": "vehicles",
+    "source": "Justsoundeffects - Renault R4\\VEHTire_Renault R4 GTL Drive and Roll Fast Across Street Speed Bumps Exterior_JSE_RR4_Wheel Mic_Mono.wav",
+    "channels": 1,
+    "duration": 4.0,
+    "rms_db": -22.0,
+    "note": "Шум шин по сухому асфальту"
+  },
+  {
+    "file": "tire_roll_wet_loop.wav",
+    "category": "vehicles",
+    "source": "Sonik Sound Library - Spatial Rain & Thunders\\THUN_Weather, Rain, Light Rain with Thuder Rumbles and Vehicles Passing on Wet Floor_KS_Spatial Rain & Thunders-Stereo_KSL_KS010.wav",
+    "channels": 1,
+    "duration": 4.0,
+    "rms_db": -22.0,
+    "note": "Шум шин по мокрому асфальту"
+  },
+  {
+    "file": "tire_screech_loop.wav",
+    "category": "vehicles",
+    "source": "Wavemotion - Rally Legend\\VEHRace-EXT_Rally Car-Braking Cornering Accelerating 05_WM_RALLYLEGEND.wav",
+    "channels": 1,
+    "duration": 1.8,
+    "rms_db": -18.5,
+    "note": "Визг шин в заносе (WAV)"
+  },
+  {
+    "file": "tire_screech_loop.ogg",
+    "category": "vehicles",
+    "source": "Wavemotion - Rally Legend\\VEHRace-EXT_Rally Car-Braking Cornering Accelerating 05_WM_RALLYLEGEND.wav",
+    "channels": 1,
+    "duration": 1.8,
+    "rms_db": -18.5,
+    "note": "Визг шин в заносе (OGG)"
+  },
+  {
+    "file": "siren_loop.ogg",
+    "category": "vehicles",
+    "source": "UberDuo - The ‘hood Audio Playset\\AMBUrbn_City, Buffalo, Residential, Traffic, Police_UberDuo_HOOD_04.wav",
+    "channels": 1,
+    "duration": 5.0,
+    "rms_db": -17.5,
+    "note": "Полицейская сирена ДПС/ОМОН"
+  },
+  {
+    "file": "helicopter_loop.ogg",
+    "category": "vehicles",
+    "source": "Pole Position - The Aircraft Ambient Library\\Helicopter - Military - FLY - By - Overhead - ORTF - MKH8040.wav",
+    "channels": 1,
+    "duration": 6.0,
+    "rms_db": -18.0,
+    "note": "Винты полицейского вертолёта"
+  },
+  {
+    "file": "boat_engine_loop.ogg",
+    "category": "vehicles",
+    "source": "Dramatic Cat - Lake Boat - Mercury 4-stroke 60HP\\BOATMotr_Boat Mercury ONBOARD Ramp Up And Down Long ENGINE_DRCA_MERC_Kmr81i.wav",
+    "channels": 1,
+    "duration": 5.0,
+    "rms_db": -18.5,
+    "note": "Мотор катера на Оби (Mercury 60HP)"
+  },
+  {
+    "file": "boat_water_lap_loop.ogg",
+    "category": "vehicles",
+    "source": "Pole Position - The Stormbat Hull Interaction Library\\Aluminium Boat Hull - WAVE IMPACTS - Medium - DPA4061.wav",
+    "channels": 1,
+    "duration": 6.0,
+    "rms_db": -23.0,
+    "note": "Плеск волн о борт катера"
+  },
+  {
+    "file": "plane_turbine_loop.ogg",
+    "category": "vehicles",
+    "source": "Pole Position - The Aircraft Ambient Library\\Jet - Airliner - Fly - By - Overhead - Distant - Some Leaves and Wind - CMC6.wav",
+    "channels": 1,
+    "duration": 6.0,
+    "rms_db": -19.5,
+    "note": "Гул турбин самолёта в аэропорту"
+  },
+  {
+    "file": "heartbeat_loop.ogg",
+    "category": "gta6",
+    "source": "BluezoneCorp - Modern Cinematic Impact\\Bluezone_BC0294_modern_cinematic_impact_boom_003.wav",
+    "channels": 2,
+    "duration": 1.2,
+    "rms_db": -20.0,
+    "note": "Сердцебиение при низком HP"
+  },
+  {
+    "file": "detection_whoosh_loop.wav",
+    "category": "gta6",
+    "source": "InMotionAudio - Sinister Textures 2\\DSGNErie_Eerie02_InMotionAudio_SinisterTexturesVolume2.wav",
+    "channels": 2,
+    "duration": 4.0,
+    "rms_db": -22.0,
+    "note": "Нарастающий саспенс при обнаружении полицией"
+  },
+  {
+    "file": "ambience_city_day.ogg",
+    "category": "ambience",
+    "source": "InMotionAudio - Manchester Ambience\\AMBUrbn_CityAmbience07_InMotionAudio_ManchesterAmbience.wav",
+    "channels": 2,
+    "duration": 24.0,
+    "rms_db": -26.0,
+    "note": "Дневной город Барнаул"
+  },
+  {
+    "file": "city_ambience_loop.ogg",
+    "category": "ambience",
+    "source": "Chupapsound - Traffic Car In Paris\\HAUTEUR VILLE DOWNMIX.wav",
+    "channels": 2,
+    "duration": 24.0,
+    "rms_db": -26.0,
+    "note": "Общий фон города"
+  },
+  {
+    "file": "ambience_traffic_distant.ogg",
+    "category": "ambience",
+    "source": "InMotionAudio - UK Motorway\\AMBTraf_Day09_Traffic_NTG4_InMotionAudio_UKMotorwaySamples.wav",
+    "channels": 2,
+    "duration": 22.0,
+    "rms_db": -26.5,
+    "note": "Далёкий трафик трассы"
+  },
+  {
+    "file": "ambience_night_crickets.ogg",
+    "category": "ambience",
+    "source": "Justsoundeffects - Forest Ambiences\\BIRDPrey_Spring Night Deciduous Forest Many Tawny Owls Wind Leaves Rustling_JSE_FA.wav",
+    "channels": 2,
+    "duration": 22.0,
+    "rms_db": -26.5,
+    "note": "Ночной город и роща"
+  },
+  {
+    "file": "ambience_birds_park.ogg",
+    "category": "ambience",
+    "source": "Justsoundeffects - Forest Ambiences\\AMBForst_Spring Afternoon Edge of Mixed Forest Yellowhammer Eurasian Blackcap Tree Pipit Insects_JSE_FA.wav",
+    "channels": 2,
+    "duration": 22.0,
+    "rms_db": -26.0,
+    "note": "Птицы в парках Барнаула"
+  },
+  {
+    "file": "ambience_park_wind.ogg",
+    "category": "ambience",
+    "source": "Pole Position - Wind In Trees\\Wind - Oak - Calm - Close - Inside Canopy - XY - MKH8060.wav",
+    "channels": 2,
+    "duration": 20.0,
+    "rms_db": -26.5,
+    "note": "Лёгкий ветер в листве парков"
+  },
+  {
+    "file": "ambience_wind_storm.ogg",
+    "category": "weather",
+    "source": "Pole Position - Wind In Trees\\Wind - Cherry Tree - Strong - Bed - On Ground - ORTF - CMC6.wav",
+    "channels": 2,
+    "duration": 18.0,
+    "rms_db": -23.5,
+    "note": "Штормовой ветер"
+  },
+  {
+    "file": "sky_wind_loop.ogg",
+    "category": "ambience",
+    "source": "Pole Position - Wind In Trees\\Wind - Aspen - Gusts - Close - Inside Canopy - XY - MKH8060.wav",
+    "channels": 2,
+    "duration": 18.0,
+    "rms_db": -25.0,
+    "note": "Высотный ветер для 3D-карты и меню"
+  },
+  {
+    "file": "ambience_rain_heavy.ogg",
+    "category": "weather",
+    "source": "Sonik Sound Library - Spatial Rain & Thunders\\RAIN_Weather, Rain, Heavy with Distant Thunders_KS_Spatial Rain & Thunders-AmbiX_KSL_KS010.wav",
+    "channels": 2,
+    "duration": 22.0,
+    "rms_db": -23.5,
+    "note": "Сильный ливень"
+  },
+  {
+    "file": "rain_loop.ogg",
+    "category": "weather",
+    "source": "Bolt - Backyard Rain & Thunder - Suburban Rain Recordings\\RAIN_Rain at Night Slow Crescendo Calm Suburban_BOLT_BackyardRain_UsiPro.wav",
+    "channels": 2,
+    "duration": 22.0,
+    "rms_db": -24.5,
+    "note": "Спокойный городской дождь"
+  },
+  {
+    "file": "ambience_river_ob.ogg",
+    "category": "ambience",
+    "source": "Stefano Cremona - Rivers, Streams, Creeks\\River_02.wav",
+    "channels": 2,
+    "duration": 20.0,
+    "rms_db": -25.0,
+    "note": "Течение реки Обь у набережной и моста"
+  },
+  {
+    "file": "ambience_industrial_hum.ogg",
+    "category": "ambience",
+    "source": "Jake Fielding - Symphony of Steel - Steelwork Ambiences\\AMBInd_Industrial Warehouse Construction Ambience_JF_SoS_01.wav",
+    "channels": 2,
+    "duration": 20.0,
+    "rms_db": -25.5,
+    "note": "Гул промзоны Барнаулмаша"
+  },
+  {
+    "file": "ambience_interior.ogg",
+    "category": "ambience",
+    "source": "Systematic Sound - General Ambience Series - Quiet Rooms 01\\AMBRoom_Quiet Room Flat C Livingroom 02_SYSO_SYSO0013.wav",
+    "channels": 2,
+    "duration": 18.0,
+    "rms_db": -28.0,
+    "note": "Спокойный интерьер"
+  },
+  {
+    "file": "ambience_apartment.ogg",
+    "category": "ambience",
+    "source": "Jake Fielding - Fridge Hums\\MACHAppl_Water Cooler, Fridge, Electrical Appliance,_Jake Fielding_Fridge Hums_02.wav",
+    "channels": 2,
+    "duration": 18.0,
+    "rms_db": -27.5,
+    "note": "Жилая квартира (гул холодильника)"
+  },
+  {
+    "file": "ambience_basement.ogg",
+    "category": "ambience",
+    "source": "Systematic Sound - General Ambience Series - Quiet Rooms 01\\AMBRoom_Quiet Room House A Basement Boilerroom_SYSO_SYSO0013.wav",
+    "channels": 2,
+    "duration": 18.0,
+    "rms_db": -27.0,
+    "note": "Подвал / котельная / паркинг"
+  },
+  {
+    "file": "ambience_supermarket.ogg",
+    "category": "ambience",
+    "source": "UberDuo - The Supermarket Audio Play Set\\AMBMrkt_Checkout, Supermarket, Light Conversation_UberDuo_MRKT.wav",
+    "channels": 2,
+    "duration": 18.0,
+    "rms_db": -26.0,
+    "note": "Магазин / Галактика / Мария-Два"
+  },
+  {
+    "file": "ambience_cafe.ogg",
+    "category": "ambience",
+    "source": "Sculptunes - Rome - Urban City Surround\\AMBRest_Rome_Indoor-PubCrowd-InteriorCrowd.wav",
+    "channels": 2,
+    "duration": 18.0,
+    "rms_db": -26.0,
+    "note": "Фон Грильницы / клуба"
+  }
+]

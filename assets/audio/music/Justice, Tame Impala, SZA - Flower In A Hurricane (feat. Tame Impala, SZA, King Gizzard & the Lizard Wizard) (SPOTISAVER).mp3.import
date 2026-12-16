@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c17pd8rdecvva"
+path="res://.godot/imported/Justice, Tame Impala, SZA - Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) (SPOTISAVER).mp3-b0e2af54e15ae763a575bae862f71afd.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Justice, Tame Impala, SZA - Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Justice, Tame Impala, SZA - Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) (SPOTISAVER).mp3-b0e2af54e15ae763a575bae862f71afd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

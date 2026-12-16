@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d0tcvcsy5ssmm"
+path="res://.godot/imported/Justice, The Weeknd, Grand Theft Auto VI - My Only Vice (feat. The Weeknd) (SPOTISAVER).mp3-45ee07dc8955e0cc8196794951cda0d8.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Justice, The Weeknd, Grand Theft Auto VI - My Only Vice (feat. The Weeknd) (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Justice, The Weeknd, Grand Theft Auto VI - My Only Vice (feat. The Weeknd) (SPOTISAVER).mp3-45ee07dc8955e0cc8196794951cda0d8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

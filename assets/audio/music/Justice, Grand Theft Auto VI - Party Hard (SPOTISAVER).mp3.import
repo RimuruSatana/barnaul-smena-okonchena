@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://3cydf2c28vgc"
+path="res://.godot/imported/Justice, Grand Theft Auto VI - Party Hard (SPOTISAVER).mp3-0a13093d958fbc339650188a362d5c1a.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Justice, Grand Theft Auto VI - Party Hard (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Justice, Grand Theft Auto VI - Party Hard (SPOTISAVER).mp3-0a13093d958fbc339650188a362d5c1a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

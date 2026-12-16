@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://75x1g3iv1sxf"
+path="res://.godot/imported/Justice, Grand Theft Auto VI - Security Check (SPOTISAVER).mp3-9c1f423c0329b70e1bd79ce3e5e2d75b.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Justice, Grand Theft Auto VI - Security Check (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Justice, Grand Theft Auto VI - Security Check (SPOTISAVER).mp3-9c1f423c0329b70e1bd79ce3e5e2d75b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

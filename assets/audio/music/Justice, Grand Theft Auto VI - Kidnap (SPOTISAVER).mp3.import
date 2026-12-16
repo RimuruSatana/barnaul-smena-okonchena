@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dtslyo03trkpi"
+path="res://.godot/imported/Justice, Grand Theft Auto VI - Kidnap (SPOTISAVER).mp3-2f5eece1082b185eff85b062830e07d4.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Justice, Grand Theft Auto VI - Kidnap (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Justice, Grand Theft Auto VI - Kidnap (SPOTISAVER).mp3-2f5eece1082b185eff85b062830e07d4.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

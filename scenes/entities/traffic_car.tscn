@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/traffic_car.gd" id="1_traffic"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_car"]
+size = Vector3(1.8, 1.15, 4.2)
+
+[node name="TrafficCar" type="RigidBody3D" groups=["traffic", "vehicles"]]
+collision_layer = 4
+collision_mask = 15
+mass = 1350.0
+gravity_scale = 1.0
+can_sleep = false
+contact_monitor = true
+max_contacts_reported = 3
+script = ExtResource("1_traffic")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+shape = SubResource("BoxShape3D_car")
+
+[node name="FrontRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, -2.35)
+target_position = Vector3(0, 0, -11)
+collision_mask = 14
+
+[node name="VisualRoot" type="Node3D" parent="."]

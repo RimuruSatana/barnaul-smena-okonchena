@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b32tkivag3g03"
+path="res://.godot/imported/Justice, Grand Theft Auto VI - Pineapples (SPOTISAVER).mp3-be1258cde58b687cdbfe9f6c42368568.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Justice, Grand Theft Auto VI - Pineapples (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Justice, Grand Theft Auto VI - Pineapples (SPOTISAVER).mp3-be1258cde58b687cdbfe9f6c42368568.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bfonura55ar1r"
+path="res://.godot/imported/Justice, Grand Theft Auto VI - Emergency Landing (SPOTISAVER).mp3-13e01a1203f73c3bc25c800210ff341b.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Justice, Grand Theft Auto VI - Emergency Landing (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Justice, Grand Theft Auto VI - Emergency Landing (SPOTISAVER).mp3-13e01a1203f73c3bc25c800210ff341b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b0eclgtc2falp"
+path="res://.godot/imported/Justice, Michael McDonald, Grand Theft Auto VI - Starting From Zero (feat. Michael McDonald) (SPOTISAVER).mp3-34eb9b3e80ff316dbe4ae23016c6341a.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Justice, Michael McDonald, Grand Theft Auto VI - Starting From Zero (feat. Michael McDonald) (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Justice, Michael McDonald, Grand Theft Auto VI - Starting From Zero (feat. Michael McDonald) (SPOTISAVER).mp3-34eb9b3e80ff316dbe4ae23016c6341a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bor12je7q58sg"
+path="res://.godot/imported/Justice, Grand Theft Auto VI - Pilot Pete (SPOTISAVER).mp3-12aeee3a6c544b3ffd85a7ed6b250fec.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Justice, Grand Theft Auto VI - Pilot Pete (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Justice, Grand Theft Auto VI - Pilot Pete (SPOTISAVER).mp3-12aeee3a6c544b3ffd85a7ed6b250fec.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

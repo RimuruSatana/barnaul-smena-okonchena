@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapon_rig.gd" id="1_rig"]
+[ext_resource type="PackedScene" path="res://assets/blender/weapon_aksu.glb" id="2_model"]
+
+[node name="WeaponAKSU" type="Node3D"]
+script = ExtResource("1_rig")
+weapon_id = "aksu"
+weapon_class = "rifle"
+reload_duration_tactical = 1.65
+reload_duration_empty = 1.85
+has_slide_lock = false
+slide_travel = 0.064
+is_break_action = false
+recoil_kick_back = 0.048
+recoil_kick_up = 0.012
+recoil_pitch_deg = 8.5
+recoil_yaw_deg = 2.8
+recoil_roll_deg = 3.6
+recoil_stiffness = 240.0
+recoil_damping = 20.0
+
+[node name="AnimPivot" type="Node3D" parent="."]
+
+[node name="RecoilPivot" type="Node3D" parent="AnimPivot"]
+
+[node name="ModelRoot" parent="AnimPivot/RecoilPivot" instance=ExtResource("2_model")]
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028, -0.496)
+
+[node name="EjectionPort" type="Marker3D" parent="."]
+transform = Transform3D(0.939693, -0.34202, 0, 0.34202, 0.939693, 0, 0, 0, 1, 0.024, 0.034, -0.115)
+
+[node name="LeftHandGrip" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, -0.268)
+
+[node name="WeaponAnimPlayer" type="AnimationPlayer" parent="."]

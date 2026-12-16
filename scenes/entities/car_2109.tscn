@@ -1,0 +1,89 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/car_base.gd" id="1_car"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(1.7, 0.600, 4.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cabin"]
+size = Vector3(1.560, 0.610, 2.370)
+
+[node name="Car2109" type="VehicleBody3D" groups=["vehicles"]]
+collision_layer = 4
+collision_mask = 15
+mass = 1150.0
+script = ExtResource("1_car")
+car_id = "2109"
+display_name = "ВАЗ-2109"
+veh_model_path = "res://assets/blender/veh_2109.glb"
+base_max_hp = 600.0
+base_engine_force = 3150.0
+base_brake_force = 68.0
+top_speed_kmh = 154.0
+is_player_home_car = true
+default_paint_color = Color(0.86, 0.86, 0.84, 1)
+com_offset = Vector3(0, 0.14, 0.08)
+suspension_stiffness_val = 28.0
+suspension_travel_val = 0.2
+suspension_roll_influence = 0.16
+anti_roll_strength = 6.5
+drift_rear_grip = 1.05
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.5800, 0)
+shape = SubResource("BoxShape3D_body")
+
+[node name="CabinCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.1850, -0.475)
+shape = SubResource("BoxShape3D_cabin")
+
+[node name="Wheel_FL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.45, 1.25)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.34
+wheel_rest_length = 0.2
+wheel_friction_slip = 3.2
+suspension_travel = 0.2
+suspension_stiffness = 28.0
+damping_compression = 3.1
+damping_relaxation = 4.1
+
+[node name="Wheel_FR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.45, 1.25)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.34
+wheel_rest_length = 0.2
+wheel_friction_slip = 3.2
+suspension_travel = 0.2
+suspension_stiffness = 28.0
+damping_compression = 3.1
+damping_relaxation = 4.1
+
+[node name="Wheel_RL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.45, -1.25)
+use_as_traction = true
+wheel_radius = 0.34
+wheel_rest_length = 0.2
+wheel_friction_slip = 3.1
+suspension_travel = 0.2
+suspension_stiffness = 28.0
+damping_compression = 3.1
+damping_relaxation = 4.1
+
+[node name="Wheel_RR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.45, -1.25)
+use_as_traction = true
+wheel_radius = 0.34
+wheel_rest_length = 0.2
+wheel_friction_slip = 3.1
+suspension_travel = 0.2
+suspension_stiffness = 28.0
+damping_compression = 3.1
+damping_relaxation = 4.1
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="DriverSeat" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.42, 0.02)

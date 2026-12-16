@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://tqlq2c3ij2p1"
+path="res://.godot/imported/Justice, Grand Theft Auto VI - Checked In (SPOTISAVER).mp3-92ea930dd9315d9dd672b19dc8603616.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Justice, Grand Theft Auto VI - Checked In (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Justice, Grand Theft Auto VI - Checked In (SPOTISAVER).mp3-92ea930dd9315d9dd672b19dc8603616.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ouajs84xfqso"
+path="res://.godot/imported/Justice, Grand Theft Auto VI - Speedboat Sunset (SPOTISAVER).mp3-b36ee7a4361b171dc7738be90cfe6c43.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Justice, Grand Theft Auto VI - Speedboat Sunset (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Justice, Grand Theft Auto VI - Speedboat Sunset (SPOTISAVER).mp3-b36ee7a4361b171dc7738be90cfe6c43.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

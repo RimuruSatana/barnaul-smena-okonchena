@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dromqsi0ex44w"
+path="res://.godot/imported/Justice, Grand Theft Auto VI - From The Vault (SPOTISAVER).mp3-e80947fbbcf8018d8ce847d13ec68e88.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Justice, Grand Theft Auto VI - From The Vault (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Justice, Grand Theft Auto VI - From The Vault (SPOTISAVER).mp3-e80947fbbcf8018d8ce847d13ec68e88.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

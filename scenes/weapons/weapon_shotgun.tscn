@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapon_rig.gd" id="1_rig"]
+[ext_resource type="PackedScene" path="res://assets/blender/weapon_shotgun.glb" id="2_model"]
+
+[node name="WeaponShotgun" type="Node3D"]
+script = ExtResource("1_rig")
+weapon_id = "shotgun"
+weapon_class = "shotgun"
+reload_duration_tactical = 1.55
+reload_duration_empty = 1.90
+has_slide_lock = false
+slide_travel = 0.0
+is_break_action = true
+recoil_kick_back = 0.092
+recoil_kick_up = 0.026
+recoil_pitch_deg = 24.0
+recoil_yaw_deg = 3.2
+recoil_roll_deg = 5.4
+recoil_stiffness = 155.0
+recoil_damping = 14.5
+
+[node name="AnimPivot" type="Node3D" parent="."]
+
+[node name="RecoilPivot" type="Node3D" parent="AnimPivot"]
+
+[node name="ModelRoot" parent="AnimPivot/RecoilPivot" instance=ExtResource("2_model")]
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, -0.464)
+
+[node name="EjectionPort" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.906308, -0.422618, 0, 0.422618, 0.906308, 0, 0.028, -0.105)
+
+[node name="LeftHandGrip" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.018, -0.195)
+
+[node name="WeaponAnimPlayer" type="AnimationPlayer" parent="."]
