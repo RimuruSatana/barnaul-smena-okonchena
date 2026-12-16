@@ -119,14 +119,34 @@
 - `verify_stage1_foundation.gd` (`EXIT_S1=0`, errors=0) и `verify_bugfixes_6.gd` (`EXIT_BF6=0`, errors=0).
 - После финального разделения `world_geometry_builder.gd`: `validate_map_2_0.gd` -> `EXIT_MAP=0`, `0 CRITICAL ERRORS, 0 WARNINGS`, 0 утечек.
 
-## Этап 6. Унификация Сюжета и Кат-сцен (`MissionManager.gd`, `CutsceneManager.gd`) - В РАБОТЕ
-План (все скрипты <= 450 строк):
-1. `autoload/MissionManager.gd` (2120 строк) -> тонкий `MissionManager` (~300 строк) + модули в `scripts/missions/`:
-   - `mission_catalog.gd` - каталог 40 миссий, маршруты и координаты
-   - `mission_beacon_service.gd` - 3D GPS-маяк миссии, розовый сюжетный маяк и отслеживание подхода к маяку
-   - очистить дублированный легаси-код миссий 1-8 и старой кампании из `MissionManager.gd`, оставив единую работу через `chapter1_missions.gd`..`chapter4_missions.gd` и `start_story_mission_40(33..40)`.
-2. `autoload/CutsceneManager.gd` (2275 строк) -> тонкий `CutsceneManager` (~400 строк) + модули в `scripts/cutscenes/`:
-   - `cutscene_chapter_title_ui.gd` - розовый неоновый титр главы GTA 6 (`show_chapter_title`)
-   - `cutscene_camera_controller.gd` - swoop-перелеты, sub_shots, дыхание камеры и `resolve_safe_camera_pos`
-   - `cutscene_actor_director.gd` - подход актеров, спавн NPC/пропсов, изоляция зоны, жесты и живой взгляд
-   - `finale_bridge_cutscene.gd` - постановочный финал `cs_8b` на Новом мосту (перенести ~370 строк из `CutsceneManager.gd`)
+## Этап 6. Унификация Сюжета и Кат-сцен (`MissionManager.gd`, `CutsceneManager.gd`) - ГОТОВО
+Выполнена полная декомпозиция менеджера миссий и режиссера кат-сцен (все файлы этапа <= 406 строк):
+- [autoload/MissionManager.gd](autoload/MissionManager.gd) сокращен с 2120 до 320 строк: удален затененный легаси-код миссий 1-8/старой кампании, оставлена единая маршрутизация через `chapter1_missions.gd`..`chapter4_missions.gd` и каталог 40 миссий + отписка сигналов в `_exit_tree()`:
+  * [scripts/missions/mission_catalog.gd](scripts/missions/mission_catalog.gd) (71 строка) - `TOTAL_CHAPTERS`, `MISSION_TITLES`, `STORY_40_CATALOG`
+  * [scripts/missions/mission_beacon_service.gd](scripts/missions/mission_beacon_service.gd) (193 строки) - 3D GPS-маяк миссии, розовый сюжетный маяк и проверка подхода игрока
+- [autoload/CutsceneManager.gd](autoload/CutsceneManager.gd) сокращен с 2275 до 406 строк (`set_process(false)` в простое, отчистка в `_exit_tree()`, сохранена синхронизация `_chapter_title_active` с [autoload/MusicManager.gd](autoload/MusicManager.gd)):
+  * [scripts/cutscenes/cutscene_chapter_title_ui.gd](scripts/cutscenes/cutscene_chapter_title_ui.gd) (135 строк) - неоновый титр глав GTA 6
+  * [scripts/cutscenes/cutscene_camera_controller.gd](scripts/cutscenes/cutscene_camera_controller.gd) (236 строк) - Entry/Exit swoop, sub_shots, дыхание камеры и raycast-защита `resolve_safe_camera_pos`
+  * [scripts/cutscenes/cutscene_actor_director.gd](scripts/cutscenes/cutscene_actor_director.gd) (372 строки) - подход Олега, спавн NPC-актеров, жесты и живой взгляд
+  * [scripts/cutscenes/cutscene_zone_and_props.gd](scripts/cutscenes/cutscene_zone_and_props.gd) (168 строк) - изоляция зоны кат-сцены и спавн/привязка 3D-пропсов к костям
+  * [scripts/cutscenes/cutscene_chapter_intros.gd](scripts/cutscenes/cutscene_chapter_intros.gd) (159 строк) - вступительные кат-сцены глав I-V (`CHAPTER_INTROS`)
+  * [scripts/cutscenes/finale_bridge_cutscene.gd](scripts/cutscenes/finale_bridge_cutscene.gd) (373 строки) - постановочный финал `cs_8b` на Новом мосту через Обь
+
+## Этап 7. Финальная верификация и контроль - ЗАВЕРШЕНО
+1. Аудит размера всех 79 новых и переписанных скриптов Этапов 1-6:
+   - `TOTAL_REFACTORED_SCRIPTS=79`, `MAX_LINES=449` (ни одного скрипта длиннее 450 строк).
+2. Итоговый прогон headless-проверок после финальной правки:
+   - `validate_map_2_0.gd` - PASS (exit=0, 28s, `script_err=0`, `0 CRITICAL ERRORS, 0 WARNINGS`, 2 ObjLeak / 1 ResLeak)
+   - `verify_gta6_systems.gd` - PASS (exit=0, 4.4s, `script_err=0`, `SUMMARY: 0 error(s)`, 2 ObjLeak / 1 ResLeak)
+   - `verify_gta_upgrade.gd` - PASS (exit=0, 3.1s, `script_err=0`, `0 ObjLeak / 0 ResLeak`)
+   - `verify_cutscenes.gd` - PASS (exit=0, 39.3s, `script_err=0`, `0 ObjLeak / 0 ResLeak`)
+   - `verify_weapons.gd` - PASS (exit=0, 31s, `script_err=0`, `0 ObjLeak / 0 ResLeak` - исправлены все 62 исходные скриптовые ошибки из baseline)
+   - `verify_chapter1_and_safehouse.gd` - PASS (exit=0, 26.8s, `script_err=0`, `0 ObjLeak / 0 ResLeak`)
+   - `verify_chapter2.gd` - PASS (exit=0, 28.3s, `script_err=0`, `0 ObjLeak / 0 ResLeak`)
+   - `verify_chapter3_and_fixes.gd` - PASS (exit=0, 29.4s, `script_err=0`, `0 ObjLeak / 0 ResLeak`)
+   - `verify_stage1_foundation.gd` - PASS (`EXIT_S1=0`, `errors=0`, 0 leaks)
+   - `verify_bugfixes_6.gd` - PASS (`EXIT_BF6=0`, `errors=0`, 0 leaks)
+   - `verify_chapter4_and_fixes.gd` - FAIL (`exit=1`, `script_err=0`, 8 ObjLeak / 4 ResLeak; те же 2 прежние нестабильные проверки напарника из baseline: `dist=39.50` и выбор цели врагом; все 8 миссий Главы IV, точки на карте и `SevenBasement` PASS)
+   - `verify_vehicle_damage.gd` (в предыдущем прогоне до финальной 1-строчной правки `MusicManager`/`cutscene_actor_director`) - FAIL (`EXIT_DMG=1`, те же 6 исходных провалов `bumper detached=false` из baseline)
+3. Не выполнено в headless-среде (требуется ручной запуск с GPU и экраном):
+   - Живой замер FPS/frametime до и после рефакторинга и ручной игровой прогон в окне.

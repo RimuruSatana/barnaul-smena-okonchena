@@ -343,7 +343,7 @@ func _update_dynamic_music() -> void:
 	var in_cs := (cm != null and bool(cm.call("is_playing")))
 	if in_cs:
 		# Во время диалоговых кат-сцен мягко приглушаем музыку (-9 dB), если миссия не держит полный дроп титра
-		var is_title_drop := bool(cm.get("_chapter_title_active"))
+		var is_title_drop: bool = (cm.get("_chapter_title_active") == true)
 		_duck_active(not is_title_drop)
 		if _mission_track != "":
 			_set_wanted_layers_enabled(false)
