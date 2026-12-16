@@ -75,16 +75,36 @@
 - Прямые прогоны: `verify_stage1_foundation.gd` (`EXIT_S1=0`, errors=0), `verify_bugfixes_6.gd` (`EXIT_BF6=0`, errors=0), `verify_cutscenes.gd` (`EXIT_CS=0`, errors=0).
 - `tools/run_smoke_suite.ps1 -Quick`: `validate_map_2_0.gd`, `verify_gta6_systems.gd`, `verify_gta_upgrade.gd`, `verify_cutscenes.gd`, `verify_chapter1_and_safehouse.gd`, `verify_chapter2.gd`, `verify_chapter3_and_fixes.gd` - PASS (exit=0, script_err=0). В `verify_weapons.gd` сохранилась только исходная ошибка из baseline (`npc_enemy.gd:159`), при этом `WEAPONS SUMMARY: errors=0`. В `verify_chapter4_and_fixes.gd` сохранилась только исходная нестабильная проверка напарника из baseline (`dist=30.32` / `394.24` и выбор цели врагом).
 
-## Этап 4. Транспорт, Трафик и Полиция (`car_base.gd`, `traffic_car.gd`, `police_spawner.gd`) - В РАБОТЕ
-Ограничения этапа:
-- Все новые модули в `scripts/vehicles/` / `scripts/police/` и обновленные `car_base.gd`, `traffic_car.gd`, `police_spawner.gd` не длиннее 300-450 строк
-- Убрать дублирование сборки визуала/колёс/света/водителя между `car_base.gd` и `traffic_car.gd` через общий `scripts/vehicles/vehicle_visual_kit.gd`
-- Сохранить совместимость внешних вызовов и хуков (`_cam_yaw`, `get_driver_seat_transform`, `get_passenger_seat_transform`, `open_driver_door`, `set_player_driving`, `apply_tuning`, `teleport_to`, `set_siren`, `convert_to_drivable_car`, `get_nearby_police_positions`, `get_active_roadblocks`)
+## Этап 4. Транспорт, Трафик и Полиция (`car_base.gd`, `traffic_car.gd`, `police_spawner.gd`) - ГОТОВО
+Выполнена полная декомпозиция транспорта, трафика и полицейского ИИ с сохранением всех API, визуала, повреждений и роутинга по `RoadGraph` (каждый скрипт <= 449 строк):
+- [scenes/entities/car_base.gd](scenes/entities/car_base.gd) сокращен с 2739 до 447 строк; модули в `scripts/vehicles/`:
+  * [scripts/vehicles/vehicle_visual_kit.gd](scripts/vehicles/vehicle_visual_kit.gd) (336 строк) - общий сборщик колёс, покраски (`ShaderMaterial`/`StandardMaterial3D`), тонировки, литья, водителя/экипажа и привязки к `CarBase`
+  * [scripts/vehicles/vehicle_audio_rig.gd](scripts/vehicles/vehicle_audio_rig.gd) (277 строк) - 4-слойный синтез мотора, сигнал, сирена ДПС
+  * [scripts/vehicles/vehicle_autopilot.gd](scripts/vehicles/vehicle_autopilot.gd) (327 строк) - Pure Pursuit по `RoadGraph`, Drive-By сопровождение напарника
+  * [scripts/vehicles/vehicle_effects_rig.gd](scripts/vehicles/vehicle_effects_rig.gd) (324 строки) - частицы дыма/огня, фары, тормоза, двери и мигалка
+  * [scripts/vehicles/vehicle_physics_controller.gd](scripts/vehicles/vehicle_physics_controller.gd) (407 строк) - физика колёс, подвеска, тяга/торможение/сцепление, дрифт/anti-roll, автопереворот и следы пробуксовки
+  * [scripts/vehicles/vehicle_chase_camera.gd](scripts/vehicles/vehicle_chase_camera.gd) (115 строк) - камера преследования, FPV/назад, обзор мышью
+- [scenes/entities/traffic_car.gd](scenes/entities/traffic_car.gd) сокращен с 2015 до 286 строк (плюс отписка сигнала `crime_committed` в `_exit_tree()`, убравшая 2 `ObjectDB` / 1 `resource` leak); модули в `scripts/vehicles/`:
+  * [scripts/vehicles/traffic_visual_rig.gd](scripts/vehicles/traffic_visual_rig.gd) (344 строки) - модели трафика, LOD0/LOD1/far, водитель в салоне и пешеход при парковке
+  * [scripts/vehicles/traffic_navigation.gd](scripts/vehicles/traffic_navigation.gd) (368 строк) - `RoadGraph` + резервная сетка, повороты, круговые развязки и ресайкл
+  * [scripts/vehicles/traffic_physics_driver.gd](scripts/vehicles/traffic_physics_driver.gd) (96 строк) - raycast-подвеска, продольно-боковое трение и вращение колёс
+  * [scripts/vehicles/traffic_ai_states.gd](scripts/vehicles/traffic_ai_states.gd) (380 строк) - перекрестки/светофоры, обгон, разъезд, уступка сиренам и паника
+- [scripts/police_spawner.gd](scripts/police_spawner.gd) сокращен с 1410 до 449 строк (с отпиской `wanted_level_changed` и завершением рабочих потоков в `_exit_tree()`); модули в `scripts/police/`:
+  * [scripts/police/police_route_planner.gd](scripts/police/police_route_planner.gd) (265 строк) - асинхронный/синхронный поиск маршрутов в `RoadGraph` и выбор секторов патруля
+  * [scripts/police/police_cordon_service.gd](scripts/police/police_cordon_service.gd) (231 строка) - периметральные кордоны, барьеры, посты ДПС/ОМОН и проверка свободных слотов
+  * [scripts/police/police_dispatch_service.gd](scripts/police/police_dispatch_service.gd) (329 строк) - выезд из 5 ОВД и внеэкранных дорожных точек, вертолёт и высадка экипажа
+  * [scripts/police/police_detection_service.gd](scripts/police/police_detection_service.gd) (234 строки) - видимость (LOS / стелс-фазы GTA 6), радар патрулей и шкала задержания
 
-Модули этапа:
-- [ ] `scripts/vehicles/vehicle_visual_kit.gd` - единый загрузчик авто, покраски, колёс, света, стёкол, сидящего водителя/экипажа
-- [ ] `scripts/vehicles/vehicle_audio_rig.gd` - 4-слойный синтез мотора, сигнал, сирена ДПС (с оптимизацией по дистанции)
-- [ ] `scripts/vehicles/vehicle_autopilot.gd` - Pure Pursuit по `RoadGraph`, Drive-By маршрут напарника
-- [ ] `scripts/vehicles/vehicle_physics_controller.gd` - подвеска, anti-roll, сцепление, переворот и следы колёс
-- [ ] `scenes/entities/car_base.gd` и `scenes/entities/traffic_car.gd` - тонкие координаторы (<= 450 строк)
-- [ ] `scripts/police_spawner.gd` разделить на `scripts/police/police_dispatch_service.gd`, `scripts/police/police_detection_service.gd` и легкий координатор (<= 450 строк)
+Проверка Этапа 4:
+- Прямые проверки после финальной правки: `validate_map_2_0.gd` (`EXIT_MAP=0`, `0 CRITICAL ERRORS, 0 WARNINGS`, без утечек ObjectDB/Resource после отписки сигнала в `traffic_car.gd`), `verify_gta6_systems.gd` (PASS, `0 error(s)`, 0 leaks), `verify_gta_upgrade.gd` (PASS, `errors=0`, 0 leaks), `verify_stage1_foundation.gd` (`EXIT_S1=0`, errors=0), `verify_bugfixes_6.gd` (`EXIT_BF6=0`, errors=0), `verify_chapter4_and_fixes.gd` (`script_err=0` после правки безопасной проверки `_active_heli` в `police_detection_service.gd`, две прежние плавающие проверки напарника из baseline сохранились), `verify_cutscenes.gd` / `verify_chapter1_and_safehouse.gd` / `verify_chapter2.gd` / `verify_chapter3_and_fixes.gd` - PASS (`script_err=0`). В `verify_weapons.gd` сохранилась только исходная ошибка из baseline (`npc_enemy.gd:159`), при этом `WEAPONS SUMMARY: errors=0`; в `verify_vehicle_damage.gd` - только те же 6 исходных провалов (`bumper detached=false`) при прохождении всех проверок колёс/подвески/петель/урона/трафика.
+
+## Этап 5. Производительность мира, рендер и утечки (`barnaul_world.gd` + `_process` + ObjectDB) - В РАБОТЕ
+План:
+1. Вынести из `scenes/world/barnaul_world.gd` (1866 строк) подсистемы в `scripts/world/` (каждый файл <= 450 строк):
+   - `world_render_optimizer.gd` - материалы, освещение мира, LOD/ограничения качества графики, окклюдеры, батчинг геометрии и коллизии GLB
+   - `world_traffic_spawner.gd` - `TrafficLightController`, очередь трафика и пешеходов
+   - `world_interactables.gd` - магазины/СТО/ограбления/ларьки, вертолетные площадки ОВД, Колледж сыроделия с пасхалкой и доставка авто
+   - `world_navigation_builder.gd` - 3x3 тайловая запечка `NavigationRegion3D` без фризов
+   - `world_flow_controller.gd` - пролет/входная камера `activate_from_menu_flyover`, `_play_gta_entry_swoop`, `exit_to_main_menu_smooth`, возрождение игрока и спасатель на воде
+2. Аудит `_process`/`_physics_process`: отключить idle-циклы неактивных триггеров (`_CheeseEasterEggArea`, магазины, неактивные системы), проредить фоновые вычисления где безопасно.
+3. Устранить базовые утечки ObjectDB/Resource на выходе (`MusicManager`, `VoiceManager`, `GameManager`, сигналы, `AudioStreamPlayer`, `Tween`) и исправить ошибку `npc_enemy.gd:159` (`TacticalAICoordinator.get_or_create`) в `verify_weapons.gd`.
